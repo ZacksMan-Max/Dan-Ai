@@ -1,3 +1,65 @@
+
+/* DAM layout: lesson overview below the teacher on desktop, beside it on phones */
+.teacher-panel{display:flex;flex-direction:column;justify-content:flex-start;gap:8px;overflow:hidden}
+.teacher-head{position:relative;top:auto;left:auto;right:auto;flex:none}
+.robot-wrap{flex:1;min-height:160px;padding-top:0}
+.teacher-lesson-info{width:100%;flex:none;max-height:31%;overflow:auto;padding:9px 10px;border:1px solid #8ab7e52b;border-radius:10px;background:#0a1b31c9}
+.teacher-lesson-info .board-heading{padding:0 0 8px;min-height:28px}
+.teacher-lesson-info .board-heading span{font-size:8px}
+.teacher-lesson-info .board-heading small{font-size:8px}
+.teacher-lesson-info .board-action{width:30px;height:30px}
+.teacher-lesson-info .lesson-manual{max-height:120px;padding:7px 8px;background:#102844a8}
+.teacher-lesson-info .lesson-manual ol{grid-template-columns:1fr;gap:4px}
+.teacher-lesson-info .lesson-manual li small{-webkit-line-clamp:2}
+.lesson-panel{grid-template-rows:auto minmax(0,1fr) auto auto;gap:8px}
+.board-frame{min-height:0}
+.board{overflow:auto}
+.board pre{max-height:none;overflow:visible}
+.board-visual{max-width:min(100%,640px)}
+.board-visual img{max-height:210px;object-fit:contain}
+.board-bottom-tools{display:flex;justify-content:flex-end;min-height:20px}
+.code-editor-launch{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border:1px solid #80c8ef55;border-radius:20px;background:#102b46;color:#bfeaff;font-size:9px;cursor:pointer}
+.code-editor-overlay{z-index:20;display:grid;place-items:center;padding:14px}
+.code-editor-modal{width:min(900px,96vw);height:min(760px,92dvh);display:grid;grid-template-rows:auto minmax(140px,1fr) auto minmax(120px,.8fr);gap:9px;padding:14px;border:1px solid #80bce955;border-radius:16px;background:#0a1b30;box-shadow:0 24px 90px #000b}
+.code-editor-modal header{display:flex;align-items:center;justify-content:space-between}
+.code-editor-modal header>div{display:flex;flex-direction:column;gap:3px}
+.code-editor-modal header b{display:flex;align-items:center;gap:7px;color:#e7f5ff;font-size:13px}
+.code-editor-modal header small{color:#89a8c9;font-size:9px}
+.code-editor-modal textarea{width:100%;min-height:0;resize:none;padding:13px;border:1px solid #547da855;border-radius:9px;background:#071321;color:#d8efff;font:12px/1.6 'DM Mono',monospace;tab-size:2;outline:none}
+.code-editor-actions{display:flex;justify-content:flex-end}
+.code-editor-actions button{padding:8px 15px;border:0;border-radius:7px;background:#1989c8;color:white;font-size:10px;font-weight:700;cursor:pointer}
+.code-editor-modal iframe{width:100%;height:100%;border:1px solid #ffffff2a;border-radius:8px;background:white}
+@media(max-width:760px){
+ .classroom{grid-template-rows:minmax(135px,24dvh) minmax(0,1fr);gap:5px}
+ .teacher-panel{display:grid;grid-template-columns:minmax(105px,38%) minmax(0,1fr);grid-template-rows:18px minmax(0,1fr);column-gap:8px;row-gap:3px;align-items:stretch}
+ .teacher-head{grid-column:1/-1;grid-row:1;height:18px;min-height:18px}
+ .robot-wrap{grid-column:1;grid-row:2;min-height:0;height:100%;padding:0;justify-content:center}
+ .robot3d-shell{max-height:100%;min-height:90px}
+ .robot-label{bottom:0}
+ .teacher-lesson-info{grid-column:2;grid-row:2;align-self:stretch;max-height:100%;height:100%;padding:6px 7px;display:flex;flex-direction:column;gap:5px}
+ .teacher-lesson-info .board-heading{min-height:26px;padding:0}
+ .teacher-lesson-info .board-heading span,.teacher-lesson-info .board-heading small{font-size:7px}
+ .teacher-lesson-info .board-tools{gap:4px}
+ .teacher-lesson-info .board-action{width:25px;height:25px}
+ .teacher-lesson-info .lesson-manual{flex:1;min-height:0;max-height:none;overflow:auto;padding:5px 6px}
+ .teacher-lesson-info .manual-heading{font-size:6px;gap:3px}
+ .teacher-lesson-info .lesson-manual ol{grid-template-columns:1fr;gap:3px;padding-left:14px}
+ .teacher-lesson-info .lesson-manual li,.teacher-lesson-info .lesson-manual li b{font-size:7px}
+ .teacher-lesson-info .lesson-manual li small{font-size:6px;-webkit-line-clamp:2}
+ .lesson-panel{grid-template-rows:40px minmax(0,1fr) auto minmax(70px,auto);gap:5px}
+ .board{padding:7px 9px}
+ .board pre{font-size:10px;line-height:1.5}
+ .board-visual img{max-height:145px}
+ .board-bottom-tools{min-height:16px}
+ .code-editor-launch{font-size:8px;padding:3px 7px}
+}
+@media(max-width:390px){
+ .classroom{grid-template-rows:minmax(125px,23dvh) minmax(0,1fr)}
+ .teacher-panel{grid-template-columns:minmax(94px,36%) minmax(0,1fr);column-gap:6px}
+ .teacher-lesson-info{padding:5px}
+ .teacher-lesson-info .lesson-manual li,.teacher-lesson-info .lesson-manual li b{font-size:6px}
+ .lesson-panel{grid-template-rows:36px minmax(0,1fr) auto 68px}
+}
 @import url('https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Architects+Daughter&family=Caveat:wght@400;500;600;700&family=Coming+Soon&family=Comic+Neue:wght@400;700&family=Courgette&family=Dancing+Script:wght@400;500;600;700&family=Edu+NSW+ACT+Foundation:wght@400;500;600;700&family=Gloria+Hallelujah&family=Handlee&family=Indie+Flower&family=Kalam:wght@300;400;700&family=Nanum+Pen+Script&family=Nothing+You+Could+Do&family=Patrick+Hand&family=Permanent+Marker&family=Reenie+Beanie&family=Sacramento&family=Satisfy&family=Shadows+Into+Light&display=swap');
 .lesson-manual{border:1px solid #7ca8d52b;border-radius:9px;background:#081a30c9;padding:8px 11px;max-height:116px;overflow:auto}
 .manual-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#9bbce0;font:8px 'DM Mono';letter-spacing:.12em}
