@@ -167,3 +167,9 @@ footer{display:none}
 .robot-label{z-index:2;pointer-events:none}
 @media(max-width:760px){.robot3d-shell{height:100%;min-height:95px;max-height:170px;flex:1}.robot-wrap{min-height:0}}
 @media(max-width:390px){.robot3d-shell{max-height:145px}}
+
+/* Keep teacher narration compact so the lesson board remains the main workspace */
+.subtitle{height:52px;min-height:52px;max-height:52px;overflow:hidden;align-items:center;gap:9px}
+.subtitle>span:last-child{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.45;overflow-wrap:anywhere}
+.board-action:focus-visible,.circle-tool:focus-visible{outline:2px solid #79dfff;outline-offset:3px}
+@media(max-width:760px){.subtitle{height:40px;min-height:40px;max-height:40px;padding:6px 9px}.subtitle>span:last-child{-webkit-line-clamp:2}}
