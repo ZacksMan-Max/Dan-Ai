@@ -187,3 +187,7 @@ footer{display:none}
 .subtitle>span:last-child{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.45;overflow-wrap:anywhere}
 .board-action:focus-visible,.circle-tool:focus-visible{outline:2px solid #79dfff;outline-offset:3px}
 @media(max-width:760px){.subtitle{height:40px;min-height:40px;max-height:40px;padding:6px 9px}.subtitle>span:last-child{-webkit-line-clamp:2}}
+
+/* Reserve a compact row for the lesson roadmap while keeping the practical board dominant */
+@media(min-width:761px){.lesson-panel{display:grid;grid-template-rows:auto auto auto minmax(0,1fr) auto auto;gap:8px}.lesson-manual{max-height:108px}.board-frame{min-height:0}}
+@media(max-width:760px){.lesson-panel{grid-template-rows:auto auto auto minmax(100px,1fr) auto minmax(76px,auto);gap:5px}.lesson-manual{max-height:72px}}
