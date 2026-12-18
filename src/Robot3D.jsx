@@ -16,7 +16,8 @@ function TeacherModel({speaking,listening,action,skin,onGesture}){
   if(jaw.current)jaw.current.scale.y=THREE.MathUtils.damp(jaw.current.scale.y,speaking?.65+.55*(.5+.5*Math.sin(t*13)):1,18,dt);
   const demo=action==='demo'||gesture.current>0;gesture.current=Math.max(0,gesture.current-dt);
   if(leftArm.current){leftArm.current.rotation.z=THREE.MathUtils.damp(leftArm.current.rotation.z,demo?-.95:Math.sin(t*.8)*.035,5,dt);leftArm.current.rotation.x=THREE.MathUtils.damp(leftArm.current.rotation.x,demo?-.25:0,5,dt)}
-  if(rightArm.current){rightArm.current.rotation.z=THREE.MathUtils.damp(rightArm.current.rotation.z,demo?-.2:Math.sin(t*.8+.7)*.035,5,dt);rightArm.current.rotation.x=THREE.MathUtils.damp(rightArm.current.rotation.x,demo?-.6:0,5,dt)}\n  if(leftLeg.current)leftLeg.current.rotation.x=THREE.MathUtils.damp(leftLeg.current.rotation.x,Math.sin(t*.9)*.025,4,dt);if(rightLeg.current)rightLeg.current.rotation.x=THREE.MathUtils.damp(rightLeg.current.rotation.x,Math.sin(t*.9+1)*.025,4,dt);
+  if(rightArm.current){rightArm.current.rotation.z=THREE.MathUtils.damp(rightArm.current.rotation.z,demo?-.2:Math.sin(t*.8+.7)*.035,5,dt);rightArm.current.rotation.x=THREE.MathUtils.damp(rightArm.current.rotation.x,demo?-.6:0,5,dt)}
+  if(leftLeg.current)leftLeg.current.rotation.x=THREE.MathUtils.damp(leftLeg.current.rotation.x,Math.sin(t*.9)*.025,4,dt);if(rightLeg.current)rightLeg.current.rotation.x=THREE.MathUtils.damp(rightLeg.current.rotation.x,Math.sin(t*.9+1)*.025,4,dt);
   if(chestLight.current)chestLight.current.material.emissiveIntensity=1.2+Math.sin(t*3)*.45;
  });
  const shell='#dce8f2',dark='#101c2c';
