@@ -59,3 +59,5 @@ footer{max-width:1440px}
  footer{padding:7px 12px 10px}
 }
 @media(max-height:740px) and (max-width:760px){.teacher-panel{height:205px}.robot{transform:scale(.7)}.board{height:190px}.conversation{padding:7px}.chat-log{max-height:55px}}
+
+.api-error{margin:8px 0;padding:8px 10px;border:1px solid #d977574d;border-radius:7px;background:#7c2d121c;color:#ffc4ae;font-size:10px;line-height:1.5}.primary:disabled,.send:disabled{opacity:.55;cursor:wait}
