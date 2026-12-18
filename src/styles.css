@@ -158,3 +158,13 @@ footer{display:none}
 }
 @media(max-width:390px){.classroom{grid-template-rows:minmax(105px,18dvh) minmax(0,1fr);padding-left:7px;padding-right:7px}.robot{transform:scale(.47)}.lesson-panel{grid-template-rows:auto auto minmax(115px,1fr) auto minmax(72px,auto)}.board pre{font-size:8px}.subtitle{font-size:8px}}
 @media(max-height:700px) and (max-width:760px){.classroom{grid-template-rows:100px minmax(0,1fr)}.lesson-panel{grid-template-rows:34px 25px minmax(100px,1fr) 12px 72px}.robot{transform:scale(.43)}}
+
+/* Real-time 3D teacher canvas */
+.teacher-panel{position:relative}
+.robot-wrap{position:relative;width:100%;overflow:visible}
+.robot3d-shell{position:relative;width:100%;height:min(490px,100%);min-height:210px;flex:1;cursor:grab;touch-action:pan-y}
+.robot3d-shell:active{cursor:grabbing}
+.robot3d-shell canvas{display:block!important;width:100%!important;height:100%!important;outline:none}
+.robot-label{z-index:2;pointer-events:none}
+@media(max-width:760px){.robot3d-shell{height:100%;min-height:95px;max-height:170px;flex:1}.robot-wrap{min-height:0}}
+@media(max-width:390px){.robot3d-shell{max-height:145px}}
