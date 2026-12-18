@@ -61,3 +61,100 @@ footer{max-width:1440px}
 @media(max-height:740px) and (max-width:760px){.teacher-panel{height:205px}.robot{transform:scale(.7)}.board{height:190px}.conversation{padding:7px}.chat-log{max-height:55px}}
 
 .api-error{margin:8px 0;padding:8px 10px;border:1px solid #d977574d;border-radius:7px;background:#7c2d121c;color:#ffc4ae;font-size:10px;line-height:1.5}.primary:disabled,.send:disabled{opacity:.55;cursor:wait}
+
+/* Focused classroom workspace refresh */
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&display=swap');
+html,body,#root{height:100%;min-height:0}body{overflow:hidden}.app{height:100dvh;min-height:0;overflow:hidden;display:flex;flex-direction:column}.app:before{position:absolute}
+.topbar{height:58px;min-height:58px;padding:0 22px}.top-actions{display:flex;align-items:center;gap:9px}.circle-tool{position:relative;width:34px;height:34px;border:1px solid #8ab5df35;border-radius:50%;display:grid;place-items:center;background:#102947;color:#d8eaff;cursor:pointer}.circle-tool i{position:absolute;right:1px;top:1px;width:6px;height:6px;border-radius:50%;background:#55d7b3;box-shadow:0 0 7px #55d7b3}
+.classroom{width:100%;max-width:1600px;flex:1;min-height:0;margin:0 auto;padding:12px 30px 14px;display:grid;grid-template-columns:minmax(210px,25%) minmax(0,1fr);gap:30px;align-items:stretch}
+.teacher-panel{min-height:0;height:100%;position:relative;top:auto;align-self:stretch;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none;padding:8px 0;overflow:visible;justify-content:center}
+.teacher-head{height:26px;position:absolute;top:0;left:0;right:0}
+.robot-wrap{height:100%;min-height:0;flex:1;justify-content:center;padding-top:20px}
+.robot{transform:scale(.78);margin:0;transform-origin:center center}
+.robot-label{position:absolute;bottom:9%;left:0;right:0}
+.aura{width:190px;height:180px;left:0;top:20px;opacity:.5}
+.lesson-panel{min-height:0;height:100%;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto auto;gap:9px}
+.subtitle{width:100%;max-width:none;min-height:48px;margin:0;padding:9px 15px;justify-content:flex-start;text-align:left;font-size:12px}
+.board-heading{display:flex;align-items:center;justify-content:space-between;min-height:31px;padding:0 5px}
+.board-heading>div:first-child{display:flex;flex-direction:column;gap:4px}
+.board-heading span{font:8px 'DM Mono';letter-spacing:.15em;color:#a8c3e2}
+.board-heading small{font:8px 'DM Mono';letter-spacing:.1em;color:#6f93bb}
+.board-tools{display:flex;align-items:center;gap:7px}
+.board-action{width:34px;height:34px;border-radius:50%;border:1px solid #7dbbe75c;display:grid;place-items:center;cursor:pointer;color:#e8f6ff;transition:transform .18s,background .18s}
+.board-action:hover{transform:translateY(-2px)}
+.play-action{background:linear-gradient(145deg,#239ddf,#2264b8);box-shadow:0 4px 16px #1e8dce35}
+.demo-action{background:#ffffff0c;color:#a8ddff}
+.board-action:disabled{opacity:.5;cursor:wait}
+.board-frame{max-width:none;width:100%;height:100%;min-height:0;display:flex;flex-direction:column}
+.board{height:auto;flex:1;min-height:0;border-width:8px;padding:13px 16px;overflow:hidden}
+.board pre{font-family:'DM Mono',monospace;font-size:clamp(12px,1.1vw,15px);line-height:1.75;max-height:calc(100% - 30px);overflow:auto}
+.tray{flex:none}
+.lesson-meta{display:flex;justify-content:space-between;gap:8px;padding:0 6px;color:#7292b8;font:8px 'DM Mono';letter-spacing:.12em}
+.conversation{max-width:none;width:100%;margin:0;padding:9px 12px}
+.conversation-title{align-items:center}
+.chat-log{max-height:64px}
+.conversation form{margin-top:6px}
+.conversation input{font-size:12px}
+.mic,.send{width:32px;height:32px}
+footer{display:none}
+.teacher-panel .robot .head{box-shadow:inset -8px -8px 12px #3b5d7a55,0 10px 25px #0005}
+.notes-overlay{z-index:8}.notes-panel{position:absolute;right:0;top:0;bottom:0;width:min(560px,94vw);padding:22px 24px;background:#0b1b32;border-left:1px solid #8ab7e52b;box-shadow:-25px 0 70px #0009;display:flex;flex-direction:column;overflow:hidden}
+.notes-panel .drawer-head b{display:flex;align-items:center;gap:9px;font-size:16px}.notes-panel .drawer-head b svg{color:#7dd9f4}
+.notes-summary{font:9px 'DM Mono';color:#8ca9ca;padding:0 0 12px;border-bottom:1px solid #ffffff16}
+.notes-list{overflow:auto;min-height:0;padding:12px 5px 30px 0}
+.hand-note{position:relative;padding:14px 16px 18px;margin:0 0 14px;border-radius:8px;background:#fffdf3;color:#293b4e;box-shadow:0 5px 18px #0002;background-image:repeating-linear-gradient(transparent 0,transparent 30px,#78a9d52b 31px)}
+.hand-note:before{content:"";position:absolute;left:38px;top:0;bottom:0;width:1px;background:#e99a9a88}
+.note-date{font:9px 'DM Mono';color:#74889c;margin:0 0 5px 35px}
+.hand-note h3{font:600 23px 'Caveat',cursive;margin:0 0 0 34px;color:#1c405d}
+.note-subject{font:500 15px 'Caveat',cursive;color:#52809d;margin-left:34px}
+.hand-note pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0 4px 34px;font:500 20px/1.55 'Caveat',cursive;color:#263f58}
+.hand-note p{margin:6px 0 0 34px;font:500 18px/1.4 'Caveat',cursive;color:#42627b}
+.empty-notes{margin:auto;text-align:center;color:#92a9c5;font-size:12px;line-height:1.7;max-width:280px}
+.progress-overlay{z-index:9;display:grid;place-items:center;padding:16px}
+.progress-modal{position:relative;width:min(360px,100%);border:1px solid #8ab7e53a;border-radius:22px;background:linear-gradient(155deg,#142c4a,#09172a);box-shadow:0 24px 80px #000a;padding:28px 24px 22px;text-align:center}
+.close-progress{position:absolute;right:14px;top:14px;border:0;background:transparent;color:#a9c3df;cursor:pointer}
+.progress-icon{width:40px;height:40px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;background:#1e5277;color:#80dcf6}
+.progress-modal h2{font-size:19px;margin:6px 0}.progress-modal>p{font-size:11px;color:#8eaaca;margin:0}
+.time-ring{width:154px;height:154px;margin:22px auto;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#53d3ee var(--progress),#ffffff18 0);position:relative}
+.time-ring:before{content:"";position:absolute;inset:7px;border-radius:50%;background:#10223b}
+.time-ring>div{position:relative;display:flex;flex-direction:column;gap:4px}.time-ring b{font-size:27px;font-variant-numeric:tabular-nums}.time-ring small{font:8px 'DM Mono';letter-spacing:.1em;color:#8eabc9}
+.goal-setting{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid #ffffff16;color:#adc4df;font-size:11px}
+.goal-setting>div{display:flex;align-items:center;gap:12px}.goal-setting button{width:27px;height:27px;border-radius:50%;border:1px solid #75b6dc55;background:#ffffff0b;color:#eaf7ff;font-size:17px;cursor:pointer}.goal-setting b{font-size:12px}
+.tracking-toggle{width:100%;border:1px solid #5eb5e477;border-radius:30px;padding:11px 15px;background:#1d78b7;color:white;display:flex;align-items:center;justify-content:center;gap:9px;font-size:11px;font-weight:700;cursor:pointer}
+.progress-hint{display:block;color:#7896b8;font-size:9px;margin-top:11px}
+.api-error{font-size:10px}
+@media(min-width:1000px){.classroom{grid-template-columns:minmax(220px,24%) minmax(0,1fr);gap:34px}.robot{transform:scale(.82)}}
+@media(max-width:760px){
+ html,body,#root{height:100%;overflow:hidden}
+ .topbar{height:49px;min-height:49px;padding:0 11px}
+ .brand-mark{width:27px;height:27px}.brand b{font-size:8px}.brand small{font-size:7px}
+ .top-actions{gap:6px}.circle-tool,.icon-btn{width:30px;height:30px}.circle-tool svg{width:15px}
+ .classroom{height:calc(100dvh - 49px);min-height:0;display:grid;grid-template-columns:1fr;grid-template-rows:minmax(118px,20dvh) minmax(0,1fr);gap:4px;padding:2px 10px 7px}
+ .teacher-panel{height:100%;min-height:0;padding:0;display:flex;justify-content:center}
+ .teacher-head{height:17px;top:0;font-size:7px}
+ .teacher-head .round-btn{width:22px;height:22px}
+ .robot-wrap{height:100%;min-height:0;padding:8px 0 0}
+ .robot{transform:scale(.53);margin:0}
+ .robot-label{bottom:0}.robot-label b{font-size:8px}.robot-label small{font-size:7px}
+ .aura{transform:scale(.7)}
+ .lesson-panel{height:100%;min-height:0;grid-template-rows:auto auto minmax(130px,1fr) auto minmax(76px,auto);gap:5px}
+ .subtitle{min-height:39px;padding:6px 9px;font-size:9px;line-height:1.35}
+ .board-heading{min-height:27px;padding:0 3px}
+ .board-heading span,.board-heading small{font-size:7px}
+ .board-action{width:29px;height:29px}.board-tools{gap:5px}
+ .board{border-width:6px;padding:8px 10px}
+ .board-title{font-size:7px}
+ .board pre{font-size:9px;line-height:1.45;margin-top:9px;max-height:calc(100% - 22px)}
+ .lesson-meta{font-size:6px;padding:0 3px}
+ .conversation{padding:6px 8px;border-radius:9px}
+ .conversation-title{font-size:7px}.conversation-title small{font-size:6px}
+ .conversation form{margin-top:5px;gap:6px}
+ .conversation input{font-size:10px}
+ .mic,.send{width:29px;height:29px}
+ .chat-log{max-height:38px}
+ .chat{font-size:8px;padding:4px 6px;margin-top:4px}
+ .chat p{line-height:1.3}
+ .api-error{margin:3px 0;padding:4px;font-size:8px}
+}
+@media(max-width:390px){.classroom{grid-template-rows:minmax(105px,18dvh) minmax(0,1fr);padding-left:7px;padding-right:7px}.robot{transform:scale(.47)}.lesson-panel{grid-template-rows:auto auto minmax(115px,1fr) auto minmax(72px,auto)}.board pre{font-size:8px}.subtitle{font-size:8px}}
+@media(max-height:700px) and (max-width:760px){.classroom{grid-template-rows:100px minmax(0,1fr)}.lesson-panel{grid-template-rows:34px 25px minmax(100px,1fr) 12px 72px}.robot{transform:scale(.43)}}
