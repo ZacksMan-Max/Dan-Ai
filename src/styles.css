@@ -191,3 +191,13 @@ footer{display:none}
 /* Reserve a compact row for the lesson roadmap while keeping the practical board dominant */
 @media(min-width:761px){.lesson-panel{display:grid;grid-template-rows:auto auto auto minmax(0,1fr) auto auto;gap:8px}.lesson-manual{max-height:108px}.board-frame{min-height:0}}
 @media(max-width:760px){.lesson-panel{grid-template-rows:auto auto auto minmax(100px,1fr) auto minmax(76px,auto);gap:5px}.lesson-manual{max-height:72px}}
+
+.board-visual-loading{margin:8px auto;padding:7px 9px;border:1px dashed #6fa6ce66;border-radius:7px;color:#d8e9fa;font-size:9px;text-align:center}
+.board-visual{margin:9px auto 4px;max-width:min(100%,560px);padding:5px;background:#081a30aa;border:1px solid #ffffff33;border-radius:8px}
+.board-visual img{display:block;width:100%;max-height:132px;object-fit:contain;border-radius:5px;background:#f8fafc}
+.board-visual figcaption{display:flex;flex-direction:column;gap:3px;padding:5px 3px 1px;color:var(--ink);font-size:9px;line-height:1.35}
+.board-visual figcaption small{font-size:8px;opacity:.82}
+.board-visual a{color:inherit;text-decoration:underline}
+.board{overflow:auto}
+.board pre{max-height:none;overflow:visible}
+@media(max-width:760px){.board-visual{margin:5px auto 2px;padding:3px}.board-visual img{max-height:86px}.board-visual figcaption{font-size:7px}.board-visual figcaption small{font-size:6px}.board-visual-loading{padding:4px;font-size:7px}}
