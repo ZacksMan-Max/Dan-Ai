@@ -487,3 +487,117 @@ footer{display:none}
   .classroom{grid-template-rows:minmax(125px,20dvh) minmax(0,1fr)}
   .teacher-lesson-info .lesson-manual ol{gap:3px}
 }
+
+
+/* Final priority overrides: full desktop board, functional colour themes, menus and registration */
+@media(min-width:761px){
+  .classroom{grid-template-columns:minmax(280px,25%) minmax(0,1fr);gap:26px}
+  .lesson-panel{height:100%;min-height:0;grid-template-rows:auto minmax(340px,1fr) auto auto auto;gap:9px}
+  .board-frame{height:100%;min-height:340px;max-height:none}
+  .board{height:100%;min-height:340px;max-height:none;flex:1 1 auto;overflow:auto}
+  .board pre{max-height:none;overflow:visible}
+  .conversation{min-height:76px}
+}
+.board{background:var(--board)!important;background-image:none!important;color:var(--ink);transition:background-color .22s ease,border-color .22s ease}
+.board:after{display:none}
+.board-title{color:var(--ink);opacity:.72}
+.board pre{color:var(--ink)}
+.tray{background:var(--board)!important;border-top:2px solid color-mix(in srgb,var(--board) 65%,white)}
+.theme-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.theme-grid button{min-width:0}
+.theme-grid span{height:38px}
+.robot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.robot-chip{border:2px solid #ffffff55;box-shadow:inset 0 0 8px #ffffff66,0 2px 6px #0004;color:#142237;font-weight:900}
+.course-subgroup{margin:3px 0;border:1px solid #78a6cd20;border-radius:7px;overflow:hidden;background:#08182a55}
+.course-subgroup>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:32px;padding:0 9px;color:#9fc1df;font-size:9px;cursor:pointer;list-style:none}
+.course-subgroup>summary::-webkit-details-marker{display:none}
+.course-subgroup[open]>summary{color:#e5f5ff;background:#15334e}
+.course-subgroup>summary svg{transition:transform .18s}
+.course-subgroup[open]>summary svg{transform:rotate(90deg)}
+.course-options.nested{padding:3px 4px 5px}
+.course-options.nested .subject{min-height:31px;font-size:9px;padding:6px 7px}
+.registration-screen{min-height:100dvh;display:grid;place-items:center;padding:24px;overflow:auto}
+.registration-card.registration-wizard{width:min(1050px,100%);max-width:1050px;padding:clamp(20px,3.6vw,38px);border-radius:22px}
+.registration-progress{display:flex;align-items:center;gap:14px;margin:0 0 20px;color:#83aaca;font:8px 'DM Mono';letter-spacing:.15em}
+.registration-progress>div{height:4px;flex:1;border-radius:6px;background:#ffffff1c;overflow:hidden}
+.registration-progress i{height:100%;display:block;border-radius:6px;background:linear-gradient(90deg,#41c8ed,#3d83df);transition:width .25s}
+.registration-layout{display:grid;grid-template-columns:minmax(260px,.82fr) minmax(0,1.18fr);align-items:center;gap:clamp(18px,4vw,48px);min-height:370px}
+.registration-robot{min-width:0;min-height:320px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;border:1px solid #7ec3e52b;border-radius:18px;background:radial-gradient(ellipse at 50% 44%,#23517b88,transparent 72%),#07182b88}
+.registration-robot .robot3d-shell{width:100%;height:300px;min-height:250px;max-height:330px;flex:none}
+.registration-robot>div:last-child{text-align:center;margin-top:3px}
+.registration-robot b,.registration-robot small{display:block}
+.registration-robot b{font-size:12px;color:#e8f6ff}
+.registration-robot small{font-size:9px;line-height:1.5;color:#8caaca;margin-top:4px}
+.reg-step-1 .registration-robot{order:2}
+.reg-step-1 .registration-content{order:1}
+.registration-content{min-width:0}
+.registration-content h1{margin:0 0 8px;font-size:clamp(22px,3vw,30px);color:#edf7ff}
+.registration-content>p{margin:0 0 21px;color:#9db6d2;font-size:11px;line-height:1.6}
+.registration-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.registration-fields label{display:flex;flex-direction:column;gap:6px;min-width:0;color:#c9def3;font-size:10px;font-weight:650}
+.registration-fields input,.registration-fields select{width:100%;min-width:0;height:42px;padding:0 11px;border:1px solid #79b8e344;border-radius:8px;background:#071629;color:#edf7ff;font:11px Manrope,system-ui,sans-serif;outline:none}
+.registration-fields input:focus,.registration-fields select:focus{border-color:#54c9ef;box-shadow:0 0 0 3px #54c9ef20}
+.registration-details .field-wide,.location-error{grid-column:1/-1}
+.registration-actions{display:flex;align-items:center;gap:10px;margin-top:19px}
+.registration-actions .registration-submit{flex:1}
+.registration-back{height:44px;min-width:90px;padding:0 14px;border:1px solid #83b9df44;border-radius:9px;background:#ffffff08;color:#c7ddf2;font-size:10px;font-weight:700;cursor:pointer}
+.profile-edit-button{width:100%;padding:8px 10px;border:1px solid #7db6d844;border-radius:8px;background:#ffffff0a;color:#bce5ff;font-size:9px;cursor:pointer}
+.settings .profile-edit-button{margin:0 0 12px}
+.hifz-settings{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:6px 7px;border:1px solid #82b8db2b;border-radius:7px;background:#08223b}
+.hifz-settings label{display:flex;flex-direction:column;gap:3px;color:#9ebcda;font-size:7px}
+.hifz-settings input,.hifz-settings select{width:100%;min-width:0;height:28px;padding:0 6px;border:1px solid #7caed344;border-radius:5px;background:#071629;color:#edf7ff;font-size:8px}
+.hifz-settings>button{grid-column:1/-1;min-height:27px;border:1px solid #76b6dd55;border-radius:6px;background:#12416a;color:#d8f2ff;font-size:8px;cursor:pointer}
+.hifz-settings small{grid-column:1/-1;color:#7898bb;font-size:7px;line-height:1.4}
+.board pre.board-arabic{direction:rtl;text-align:right;unicode-bidi:plaintext;font-family:'Noto Naskh Arabic','Amiri','Times New Roman',serif;font-size:clamp(20px,2vw,30px);line-height:2.1;letter-spacing:0}
+.quran-overlay{z-index:25;display:grid;place-items:center;padding:14px}
+.quran-practice-modal{width:min(800px,96vw);height:min(760px,92dvh);display:flex;flex-direction:column;gap:12px;padding:16px;border:1px solid #79bce755;border-radius:16px;background:#091b30;box-shadow:0 24px 90px #000b;overflow:hidden}
+.quran-practice-modal header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.quran-practice-modal header>div{display:flex;flex-direction:column;gap:4px}
+.quran-practice-modal header b{font-size:14px;color:#f0f8ff}
+.quran-practice-modal header small{font-size:9px;color:#89a8c8}
+.quran-practice-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,.55fr) auto;gap:9px;align-items:end}
+.quran-practice-controls label{display:flex;flex-direction:column;gap:5px;color:#a9c4df;font-size:9px}
+.quran-practice-controls input,.quran-practice-controls select{height:37px;min-width:0;padding:0 9px;border:1px solid #7baed344;border-radius:7px;background:#071629;color:#eef7ff;font-size:10px}
+.quran-practice-controls button{height:37px;padding:0 10px;border:1px solid #77b8e655;border-radius:7px;background:#143b5e;color:#d9f2ff;font-size:9px;cursor:pointer}
+.quran-source-note{margin:0;padding:8px 10px;border-radius:7px;background:#ffffff08;color:#9eb7d1;font-size:9px;line-height:1.5}
+.quran-ayah-list{flex:1;min-height:0;overflow:auto;display:grid;gap:9px;padding-right:4px}
+.quran-ayah{padding:12px;border:1px solid #ffffff18;border-radius:9px;background:#102944}
+.quran-ayah>span{font:8px 'DM Mono';letter-spacing:.12em;color:#75bee5}
+.quran-ayah p{margin:8px 0 12px;color:#f3f7ff;font-family:'Noto Naskh Arabic','Amiri','Times New Roman',serif;font-size:26px;line-height:2;text-align:right;direction:rtl}
+.quran-ayah audio{width:100%;height:34px}
+.quran-ayah>small{color:#9db3cb;font-size:8px}
+.quran-empty{padding:18px;text-align:center;color:#a6bfd8;font-size:11px}
+@media(max-width:760px){
+  .registration-screen{padding:10px;align-items:start}
+  .registration-card.registration-wizard{padding:17px 15px;margin:auto 0}
+  .registration-brand{margin-bottom:16px}
+  .registration-progress{margin-bottom:13px}
+  .registration-layout{grid-template-columns:minmax(0,1fr);gap:12px;min-height:0}
+  .registration-robot,.reg-step-1 .registration-robot{order:0;min-height:128px;max-height:150px;padding:4px 9px}
+  .registration-robot .robot3d-shell{height:94px;min-height:85px;max-height:98px;width:100%}
+  .registration-robot>div:last-child{margin-top:0}
+  .registration-robot b{font-size:9px}
+  .registration-robot small{font-size:7px}
+  .registration-content,.reg-step-1 .registration-content{order:1}
+  .registration-content h1{font-size:21px}
+  .registration-content>p{font-size:9px;margin-bottom:12px}
+  .registration-fields{gap:9px}
+  .registration-fields label{font-size:9px}
+  .registration-fields input,.registration-fields select{height:39px;font-size:10px}
+  .registration-actions{margin-top:13px}
+  .registration-submit,.registration-back{height:41px;min-height:41px}
+  .registration-note{font-size:8px;margin-top:11px}
+  .hifz-settings{padding:4px;gap:3px}
+  .hifz-settings input,.hifz-settings select{height:24px;font-size:7px}
+  .quran-practice-modal{padding:10px;gap:8px}
+  .quran-practice-modal header b{font-size:11px}
+  .quran-practice-modal header small{font-size:7px}
+  .quran-practice-controls{grid-template-columns:1fr 1fr}
+  .quran-practice-controls button{grid-column:1/-1}
+  .quran-ayah p{font-size:22px}
+}
+@media(max-width:480px){
+  .registration-details{grid-template-columns:1fr}
+  .registration-details .field-wide,.location-error{grid-column:1}
+  .registration-wizard .registration-brand b{font-size:10px}
+}
