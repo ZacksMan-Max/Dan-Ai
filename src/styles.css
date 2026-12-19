@@ -1,4 +1,32 @@
 
+/* Dropdown course navigation and application settings */
+.app-menu{gap:7px}
+.menu-current-course{display:flex;flex-direction:column;gap:4px;padding:11px 12px;margin:4px 0 8px;border:1px solid #72bde044;border-radius:10px;background:#12304c}
+.menu-current-course span,.menu-section-label{font:8px 'DM Mono',monospace;letter-spacing:.14em;color:#7fa7c9}
+.menu-current-course b{font-size:12px;color:#e5f5ff}
+.menu-section-label{padding:8px 3px 2px}
+.course-dropdown{border:1px solid #7aa9ce26;border-radius:9px;background:#ffffff05;overflow:hidden}
+.course-dropdown summary{min-height:39px;padding:0 11px;display:flex;align-items:center;justify-content:space-between;gap:10px;color:#dcecff;font-size:11px;font-weight:650;cursor:pointer;list-style:none}
+.course-dropdown summary::-webkit-details-marker{display:none}
+.course-dropdown summary svg{transition:transform .18s;color:#85b9dc}
+.course-dropdown[open] summary{background:#1c3c5a}
+.course-dropdown[open] summary svg{transform:rotate(90deg)}
+.course-options{padding:4px 5px 7px;display:grid;gap:2px}
+.course-options .subject{width:100%;min-height:35px;padding:7px 8px;border:0;border-radius:6px;background:transparent;color:#a9c3dd;display:flex;align-items:center;gap:9px;text-align:left;font-size:10px;cursor:pointer}
+.course-options .subject span{flex:1}
+.course-options .subject:hover,.course-options .subject.selected{background:#1c5277;color:#e8f7ff}
+.menu-settings-link{width:100%;min-height:51px;display:flex;align-items:center;gap:11px;padding:8px 10px;border:1px solid #7aa9ce30;border-radius:9px;background:#102a45;color:#bfe5ff;text-align:left;cursor:pointer}
+.menu-settings-link>span{flex:1;display:flex;flex-direction:column;gap:3px}
+.menu-settings-link b{font-size:10px;color:#e6f5ff}
+.menu-settings-link small{font-size:8px;color:#8daaca}
+.menu-settings-link:hover{background:#174064}
+.settings .preference-select input{height:37px;padding:0 10px;border:1px solid #79b8e344;border-radius:7px;background:#071629;color:#edf7ff;font-size:11px}
+.settings .preference-select{margin:5px 0 10px}
+/* Narration is presented in readable sentence-sized portions, never truncated */
+.subtitle{height:64px;min-height:64px;max-height:64px}
+.subtitle>span:last-child{-webkit-line-clamp:3;line-height:1.5;white-space:normal}
+@media(max-width:760px){.subtitle{height:44px;min-height:44px;max-height:44px}.subtitle>span:last-child{-webkit-line-clamp:2}}
+
 /* Learner registration and course selection */
 .registration-screen{min-height:100dvh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 15% 10%,#174d76 0,transparent 42%),linear-gradient(145deg,#071426,#102b49 58%,#071426);color:#edf7ff;overflow:auto}
 .registration-card{width:min(620px,100%);padding:clamp(22px,5vw,42px);border:1px solid #83c8ef38;border-radius:22px;background:#0b1d33ed;box-shadow:0 25px 90px #0007}
