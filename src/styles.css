@@ -311,3 +311,89 @@ footer{display:none}
 .board{overflow:auto}
 .board pre{max-height:none;overflow:visible}
 @media(max-width:760px){.board-visual{margin:5px auto 2px;padding:3px}.board-visual img{max-height:86px}.board-visual figcaption{font-size:7px}.board-visual figcaption small{font-size:6px}.board-visual-loading{padding:4px;font-size:7px}}
+
+
+/* Dedicated portrait layout: teacher on the left, lesson roadmap on the right */
+@media(max-width:760px){
+  .classroom{
+    height:calc(100dvh - 49px);
+    min-height:0;
+    padding:7px 10px 9px;
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:minmax(150px,22dvh) minmax(0,1fr);
+    gap:7px;
+    overflow:hidden;
+  }
+  .teacher-panel{
+    display:grid;
+    grid-template-columns:minmax(118px,39%) minmax(0,1fr);
+    grid-template-rows:22px minmax(0,1fr);
+    column-gap:9px;
+    row-gap:4px;
+    height:100%;
+    min-height:0;
+    padding:5px 7px;
+    border:1px solid #8bb6e526!important;
+    border-radius:12px!important;
+    background:linear-gradient(160deg,#142d4b99,#07152b99)!important;
+    overflow:hidden;
+  }
+  .teacher-head{grid-column:1/-1;grid-row:1;position:relative;inset:auto;height:22px;min-height:22px;font-size:7px}
+  .robot-wrap{grid-column:1;grid-row:2;width:100%;height:100%;min-height:0;padding:0;overflow:visible;justify-content:center}
+  .robot3d-shell{width:100%;height:100%;min-height:105px;max-height:none;flex:none}
+  .robot-label{bottom:0;left:0;right:0;text-align:center}
+  .robot-label b{font-size:8px}.robot-label small{font-size:7px}
+  .teacher-lesson-info{
+    grid-column:2;grid-row:2;
+    width:100%;height:100%;min-height:0;max-height:none;
+    padding:6px 7px;display:flex;flex-direction:column;gap:6px;
+    overflow:hidden;
+  }
+  .teacher-lesson-info .board-heading{min-height:28px;padding:0;gap:4px}
+  .teacher-lesson-info .board-heading span{font-size:7px;line-height:1.25}
+  .teacher-lesson-info .board-heading small{font-size:6px;line-height:1.25}
+  .teacher-lesson-info .board-tools{gap:4px}
+  .teacher-lesson-info .board-action{width:27px;height:27px;flex:none}
+  .teacher-lesson-info .lesson-manual{flex:1;min-height:0;max-height:none;overflow:auto;padding:6px}
+  .teacher-lesson-info .manual-heading{font-size:7px;letter-spacing:.06em;line-height:1.35;flex-wrap:wrap}
+  .teacher-lesson-info .lesson-manual ol{display:grid;grid-template-columns:1fr;gap:5px;margin-top:6px;padding-left:15px}
+  .teacher-lesson-info .lesson-manual li,.teacher-lesson-info .lesson-manual li b{font-size:8px;line-height:1.35}
+  .teacher-lesson-info .lesson-manual li small{font-size:7px;line-height:1.35;display:block;overflow:visible}
+  .lesson-panel{
+    height:100%;min-height:0;
+    display:grid;
+    grid-template-rows:auto minmax(0,1fr) auto auto;
+    gap:6px;
+    overflow:hidden;
+  }
+  .subtitle{height:auto;min-height:39px;max-height:58px;padding:7px 9px;font-size:10px;line-height:1.4}
+  .subtitle>span:last-child{-webkit-line-clamp:3;overflow-wrap:anywhere}
+  .board-frame{height:100%;min-height:0;width:100%}
+  .board{height:100%;min-height:0;max-height:none;padding:10px 11px;border-width:6px;overflow:auto}
+  .board pre{font-size:clamp(10px,2.6vw,13px);line-height:1.55;margin-top:10px;max-height:none;overflow:visible;overflow-wrap:anywhere}
+  .board-visual img{max-height:clamp(90px,18vh,180px)}
+  .lesson-meta{font-size:7px;padding:0 3px}
+  .conversation{padding:8px 9px;min-height:66px}
+  .conversation-title{font-size:8px}
+  .conversation-title small{font-size:6px}
+  .conversation form{margin-top:6px;gap:7px}
+  .conversation input{font-size:11px}
+  .mic,.send{width:32px;height:32px;flex:none}
+  .chat-log{max-height:48px;overflow:auto}
+  .chat{font-size:9px;padding:5px 7px}
+  .chat p{line-height:1.35;overflow-wrap:anywhere}
+}
+@media(max-width:420px){
+  .classroom{grid-template-rows:minmax(140px,21dvh) minmax(0,1fr);padding-left:7px;padding-right:7px}
+  .teacher-panel{grid-template-columns:minmax(105px,38%) minmax(0,1fr);column-gap:6px;padding:4px 5px}
+  .teacher-lesson-info{padding:5px}
+  .teacher-lesson-info .lesson-manual li,.teacher-lesson-info .lesson-manual li b{font-size:7px}
+  .teacher-lesson-info .lesson-manual li small{font-size:6px}
+  .board{padding:8px;border-width:5px}
+  .conversation{min-height:62px}
+}
+@media(max-height:720px) and (max-width:760px){
+  .classroom{grid-template-rows:minmax(125px,20dvh) minmax(0,1fr)}
+  .teacher-lesson-info .lesson-manual ol{gap:3px}
+}
