@@ -91,6 +91,17 @@ const themes=[["Classic Green","#155b42","#f4fff8"],["Deep Blue","#123d78","#f1f
 const cleanSpeech=(value='')=>String(value).replace(/<[^>]*>/g,' ').replace(/\`{1,3}/g,'').replace(/^\s{0,3}#{1,6}\s*/gm,'').replace(/\*\*(.*?)\*\*/g,'$1').replace(/\*(.*?)\*/g,'$1').replace(/__(.*?)__/g,'$1').replace(/_(.*?)_/g,'$1').replace(/^\s*[-*+]\s+/gm,'').replace(/^\s*\d+\.\s+/gm,'').replace(/[>#|]/g,' ').replace(/\s+/g,' ').trim();
 const readStore=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
 
+const ARABIC_PRACTICE_LETTERS=['ا','ب','ت','ث','ج','ح','خ','د','ذ','ر','ز','س','ش','ص','ض','ط','ظ','ع','غ','ف','ق','ك','ل','م','ن','ه','و','ي'];
+function ArabicWritingPad({letter,onLetterChange}){
+ const canvas=useRef(null),drawing=useRef(false);
+ useEffect(()=>{const el=canvas.current;if(!el)return;const ctx=el.getContext('2d');ctx.fillStyle='#fffdf6';ctx.fillRect(0,0,el.width,el.height);ctx.strokeStyle='#20314a';ctx.lineWidth=7;ctx.lineCap='round';ctx.lineJoin='round';},[]);
+ const point=e=>{const rect=e.currentTarget.getBoundingClientRect();return {x:(e.clientX-rect.left)*e.currentTarget.width/rect.width,y:(e.clientY-rect.top)*e.currentTarget.height/rect.height}};
+ const down=e=>{drawing.current=true;e.currentTarget.setPointerCapture(e.pointerId);const p=point(e),ctx=canvas.current.getContext('2d');ctx.beginPath();ctx.moveTo(p.x,p.y)};
+ const move=e=>{if(!drawing.current)return;const p=point(e),ctx=canvas.current.getContext('2d');ctx.lineTo(p.x,p.y);ctx.stroke()};
+ const up=()=>{drawing.current=false};
+ const clear=()=>{const el=canvas.current,ctx=el.getContext('2d');ctx.fillStyle='#fffdf6';ctx.fillRect(0,0,el.width,el.height);ctx.strokeStyle='#20314a';ctx.lineWidth=7;ctx.lineCap='round';ctx.lineJoin='round'};
+ return <div className="arabic-pad"><div className="arabic-pad-target"><span>Copy this letter</span><strong lang="ar" dir="rtl">{letter}</strong><select value={letter} onChange={e=>{onLetterChange(e.target.value);clear()}}>{ARABIC_PRACTICE_LETTERS.map(ch=><option value={ch} key={ch}>{ch}</option>)}</select></div><canvas ref={canvas} width={820} height={330} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onPointerLeave={up} aria-label="Draw the Arabic letter on this writing pad"/><div className="arabic-pad-actions"><small>Draw with a finger, stylus or mouse. This pad is for handwriting practice; it does not grade calligraphy.</small><button onClick={clear}>Clear writing</button></div></div>
+}
 export default function App(){
 const [subjectId,setSubjectId]=useState(()=>readStore('dam-learner-profile',{})?.course||'software'),subject=subjects.find(s=>s.id===subjectId)||subjects[0];
 const [registered,setRegistered]=useState(()=>{const p=readStore('dam-learner-profile',null);return Boolean(p?.firstName&&p?.lastName&&p?.age&&p?.phone&&p?.country&&p?.state&&p?.city&&p?.address)}),[learner,setLearner]=useState(()=>readStore('dam-learner-profile',{}));
