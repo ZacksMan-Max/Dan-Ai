@@ -139,10 +139,18 @@ useEffect(()=>{localStorage.setItem('dam-speech-rate',JSON.stringify(speechRate)
 useEffect(()=>{localStorage.setItem('dam-practice-code',JSON.stringify(codeValue))},[codeValue]);
 useEffect(()=>{
  if(!cloud.session||!cloud.cloudReady||cloudHydrated)return;
+ const localProfile=readStore('dam-learner-profile',null);
+ const localMatchesAccount=Boolean(localProfile?.email&&cloud.session.user.email&&localProfile.email.trim().toLowerCase()===cloud.session.user.email.trim().toLowerCase());
  const profile=cloud.cloudProfile;
  if(profile){
   const p={firstName:profile.first_name||'',lastName:profile.last_name||'',name:[profile.first_name,profile.last_name].filter(Boolean).join(' '),email:profile.email||cloud.session.user.email||'',age:profile.age||'',phone:profile.phone||'',country:profile.country||'Nigeria',state:profile.state||'',city:profile.city||'',address:profile.address||'',course:profile.course||'software',language:profile.language||'en',level:profile.level||'Beginner'};
-  localStorage.setItem('dam-learner-profile',JSON.stringify(p));setLearner(p);setRegistered(Boolean(p.firstName&&p.lastName&&p.age&&p.phone&&p.country&&p.state&&p.city&&p.address));setSubjectId(p.course);setLanguageCode(p.language);setCourseLevel(p.level);
+  localStorage.setItem('dam-learner-profile',JSON.stringify(p));setLearner(p);setRegistration(p);setRegistered(Boolean(p.firstName&&p.lastName&&p.age&&p.phone&&p.country&&p.state&&p.city&&p.address));setSubjectId(p.course);setLanguageCode(p.language);setCourseLevel(p.level);
+ }else if(localMatchesAccount){
+  setLearner(localProfile);setRegistration(localProfile);setRegistered(Boolean(localProfile.firstName&&localProfile.lastName&&localProfile.age&&localProfile.phone&&localProfile.country&&localProfile.state&&localProfile.city&&localProfile.address));
+  cloud.saveProfile(localProfile);
+ }else{
+  const blank={firstName:'',lastName:'',email:cloud.session.user.email||'',age:'',phone:'',country:'Nigeria',state:'',city:'',address:''};
+  setLearner({});setRegistration(blank);setRegistered(false);localStorage.removeItem('dam-learner-profile');
  }
  const saved=cloud.cloudData?.data;
  if(saved&&typeof saved==='object'){
@@ -159,16 +167,19 @@ useEffect(()=>{
   if(saved.theme!==undefined)setTheme(saved.theme);
   if(saved.languageCode)setLanguageCode(saved.languageCode);
   if(saved.courseLevel)setCourseLevel(saved.courseLevel);
+ }else if(localMatchesAccount){
+  cloud.saveLearnerData({version:1,notes:readStore('dam-classroom-notes',[]),progressData:readStore('dam-learning-progress',{}),moduleProgressData:readStore('dam-module-progress',{}),assignmentAnswers:readStore('dam-assignment-answers',{}),assignmentFeedback:readStore('dam-assignment-feedback',{}),dailyGoal:readStore('dam-daily-goal',2),dailySeconds:readStore('dam-daily-seconds',0),noteFont:readStore('dam-note-font','Caveat'),codeValue:readStore('dam-practice-code',''),robot:readStore('dam-robot-skin',0),theme:readStore('dam-board-theme',0),languageCode:localProfile?.language||'en',courseLevel:localProfile?.level||'Beginner'});
  }else{
-  cloud.saveLearnerData({version:1,notes:readStore('dam-classroom-notes',[]),progressData:readStore('dam-learning-progress',{}),moduleProgressData:readStore('dam-module-progress',{}),assignmentAnswers:readStore('dam-assignment-answers',{}),assignmentFeedback:readStore('dam-assignment-feedback',{}),dailyGoal:readStore('dam-daily-goal',2),dailySeconds:readStore('dam-daily-seconds',0),noteFont:readStore('dam-note-font','Caveat'),codeValue:readStore('dam-practice-code',''),robot:readStore('dam-robot-skin',0),theme:readStore('dam-board-theme',0),languageCode:readStore('dam-learner-profile',{})?.language||'en',courseLevel:readStore('dam-learner-profile',{})?.level||'Beginner'});
+  setNotes([]);setProgressData({});setModuleProgressData({});setAssignmentAnswers({});setAssignmentFeedback({});
+  setGoal(2);setSeconds(0);setNoteFont('Caveat');
  }
  setCloudHydrated(true);
 },[cloud.session?.user?.id,cloud.cloudReady,cloud.cloudProfile,cloud.cloudData,cloudHydrated]);
 useEffect(()=>{
- if(!cloud.session||!cloud.cloudReady||!cloudHydrated)return;
+ if(!cloud.session||!cloud.cloudReady||!cloudHydrated||!isOnline)return;
  const timer=setTimeout(()=>{cloud.saveLearnerData({version:1,notes,progressData,moduleProgressData,assignmentAnswers,assignmentFeedback,dailyGoal:goal,dailySeconds:seconds,noteFont,codeValue,robot,theme,languageCode,courseLevel})},900);
  return()=>clearTimeout(timer);
-},[cloud.session?.user?.id,cloud.cloudReady,cloudHydrated,notes,progressData,moduleProgressData,assignmentAnswers,assignmentFeedback,goal,seconds,noteFont,codeValue,robot,theme,languageCode,courseLevel,cloud.saveLearnerData]);
+},[cloud.session?.user?.id,cloud.cloudReady,cloudHydrated,notes,progressData,moduleProgressData,assignmentAnswers,assignmentFeedback,goal,seconds,noteFont,codeValue,robot,theme,languageCode,courseLevel,isOnline,cloud.saveLearnerData]);
 
 useEffect(()=>{const load=()=>setAvailableVoices(window.speechSynthesis?.getVoices?.()||[]);load();window.speechSynthesis?.addEventListener?.('voiceschanged',load);return()=>window.speechSynthesis?.removeEventListener?.('voiceschanged',load)},[]);
 useEffect(()=>{const load=()=>setIsOnline(navigator.onLine);window.addEventListener('online',load);window.addEventListener('offline',load);return()=>{window.removeEventListener('online',load);window.removeEventListener('offline',load)}},[]);
