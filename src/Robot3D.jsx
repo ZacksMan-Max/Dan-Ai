@@ -25,10 +25,11 @@ function FaceScreen({palette,wide=false}){
   <mesh position={[0,-.14,.475]}><capsuleGeometry args={[.022,.07,4,10]}/><meshStandardMaterial color={palette.accent} emissive={palette.accent} emissiveIntensity={1.8}/></mesh>
  </group>
 }
-function CharacterBody({variant,speaking,listening,action,onGesture}){
+function CharacterBody({variant,speaking,listening,action,onGesture,motionEnabled=true}){
  const root=useRef(),head=useRef(),armL=useRef(),armR=useRef(),ring=useRef(),screen=useRef();
  const p=designs[variant]||designs[0];
  useFrame((state,dt)=>{
+  if(!motionEnabled)return;
   const t=state.clock.elapsedTime, demo=action==='demo';
   if(root.current){root.current.position.y=variant===2?Math.sin(t*1.25)*.11:Math.sin(t*1.5)*.035;root.current.rotation.y=THREE.MathUtils.damp(root.current.rotation.y,listening?.14:Math.sin(t*.45)*.05,3,dt)}
   if(head.current){head.current.rotation.y=THREE.MathUtils.damp(head.current.rotation.y,listening?.22:Math.sin(t*.8)*.06,4,dt);head.current.rotation.x=THREE.MathUtils.damp(head.current.rotation.x,speaking?-.04:0,4,dt)}
@@ -73,11 +74,11 @@ function CharacterBody({variant,speaking,listening,action,onGesture}){
   {variant===1?<><mesh position={[-.2,-.58,.04]}><sphereGeometry args={[.14,18,14]}/><meshStandardMaterial color="#526779"/></mesh><mesh position={[.2,-.58,.04]}><sphereGeometry args={[.14,18,14]}/><meshStandardMaterial color="#526779"/></mesh></>:<><mesh position={[-.2,-.58,0]}><capsuleGeometry args={[.1,.42,6,14]}/><meshPhysicalMaterial color={p.joint}/></mesh><mesh position={[.2,-.58,0]}><capsuleGeometry args={[.1,.42,6,14]}/><meshPhysicalMaterial color={p.joint}/></mesh></>}
  </group>;
 }
-export default function Robot3D({skin=0,variant=skin,speaking=false,listening=false,action='idle',onGesture}){
+export default function Robot3D({skin=0,variant=skin,speaking=false,listening=false,action='idle',onGesture,lowData=false,motionEnabled=true}){
  const safeVariant=Math.max(0,Math.min(5,Number(variant)||0));
- return <div className="robot3d-shell"><Canvas shadows dpr={[1,1.5]} camera={{position:[0,.2,6.3],fov:37}} gl={{alpha:true,antialias:true}}>
+ return <div className="robot3d-shell"><Canvas shadows={!lowData} dpr={lowData?[1,1]:[1,1.5]} camera={{position:[0,.2,6.3],fov:37}} gl={{alpha:true,antialias:true}}>
   <ambientLight intensity={1.25}/><directionalLight position={[3,5,4]} intensity={2.7} castShadow shadow-mapSize={[1024,1024]}/><pointLight position={[-3,1,2]} color="#6ccfff" intensity={1.8}/><Environment preset="city"/>
-  <PresentationControls global={false} cursor={false} snap={false} speed={1.2} zoom={1} polar={[-.12,.15]} azimuth={[-.45,.45]}><CharacterBody variant={safeVariant} speaking={speaking} listening={listening} action={action} onGesture={()=>onGesture?.()}/></PresentationControls>
+  <PresentationControls global={false} cursor={false} snap={false} speed={1.2} zoom={1} polar={[-.12,.15]} azimuth={[-.45,.45]}><CharacterBody variant={safeVariant} speaking={speaking} listening={listening} action={action} motionEnabled={motionEnabled} onGesture={()=>onGesture?.()}/></PresentationControls>
   <ContactShadows position={[0,-1.25,0]} opacity={.3} scale={3.4} blur={2.4} far={2.5}/>
  </Canvas></div>;
 }
