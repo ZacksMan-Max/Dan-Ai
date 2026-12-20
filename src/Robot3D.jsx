@@ -42,7 +42,7 @@ function CharacterBody({variant,speaking,listening,action,onGesture,motionEnable
  if(variant===2)return <group ref={root} {...click}>
   <group ref={ring}><mesh rotation={[Math.PI/2,.3,0]}><torusGeometry args={[.92,.035,12,72]}/><meshStandardMaterial color={p.accent} emissive={p.accent} emissiveIntensity={1.2}/></mesh><mesh rotation={[.4,0,.7]}><torusGeometry args={[.72,.02,10,64]}/><meshStandardMaterial color="#b4a6ff" emissive="#7b7cff" emissiveIntensity={1}/></mesh></group>
   <Float speed={2} rotationIntensity={.12} floatIntensity={.25}><mesh ref={screen}><sphereGeometry args={[.58,40,32]}/><meshPhysicalMaterial color={p.shell} metalness={.25} roughness={.12} transparent opacity={.86} emissive={p.accent} emissiveIntensity={.7}/></mesh>
-   <mesh position={[0,.02,.47]}><sphereGeometry args={[.37,32,24]}/><meshStandardMaterial color={p.face}/></mesh><EyePair color={p.eye} y={.09} z=.83 spread={.14} size={.06}/><mesh position={[0,-.12,.84]}><torusGeometry args={[.06,.012,8,24]}/><meshStandardMaterial color={p.accent} emissive={p.accent}/></mesh>
+   <mesh position={[0,.02,.47]}><sphereGeometry args={[.37,32,24]}/><meshStandardMaterial color={p.face}/></mesh><EyePair color={p.eye} y={.09} z={.83} spread={.14} size={.06}/><mesh position={[0,-.12,.84]}><torusGeometry args={[.06,.012,8,24]}/><meshStandardMaterial color={p.accent} emissive={p.accent}/></mesh>
   </Float>
   {[0,1,2,3].map((n)=><mesh key={n} position={[Math.cos(n*Math.PI/2)*1.1,Math.sin(n*Math.PI/2)*.65,0]}><sphereGeometry args={[.09,18,14]}/><meshStandardMaterial color={p.accent} emissive={p.accent} emissiveIntensity={1.4}/></mesh>)}
  </group>;
