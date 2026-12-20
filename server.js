@@ -41,6 +41,13 @@ if(url.pathname==='/api/quiz'&&req.method==='POST'){
  if(questions.length<3||questions.some(q=>!q.question||!Array.isArray(q.options)||q.options.length<2||!Number.isInteger(q.answer)||q.answer<0||q.answer>=q.options.length))throw Object.assign(new Error('The quiz generator returned an invalid quiz. Please try again.'),{status:502});
  return send(res,200,{title:parsed.title||'Practice quiz',questions});
 }
+if(url.pathname==='/api/assignment-review'&&req.method==='POST'){
+ const b=await readBody(req);
+ if(!String(b.answer||'').trim())return send(res,400,{error:'Write an answer before asking DAM to review it.'});
+ const prompt='Review this learner\'s practice assignment in '+(b.language||'English')+'. Subject: '+(b.subject||'General Studies')+'. Course: '+(b.course||'General Studies')+'. Task: '+(b.task||'').slice(0,1200)+'. Learner response: '+String(b.answer).slice(0,5000)+'. Give supportive formative feedback: identify what is correct, one or two specific improvements, and one next step. Do not invent facts. Do not present this as an official exam grade or professional/legal/medical assessment. Keep it conversational and concise. Return plain text only.';
+ const feedback=await callAI([{role:'system',content:SYSTEM+' You are a supportive tutor reviewing practice work.'},{role:'user',content:prompt}]);
+ return send(res,200,{feedback});
+}
 if(url.pathname==='/'||url.pathname==='/api')return send(res,200,{service:'DAM AI Classroom API',health:'/api/health'});
 return send(res,404,{error:'Not found'});
 }catch(e){console.error(e);return send(res,e.status||500,{error:e.message||'Unexpected server error'});}});
