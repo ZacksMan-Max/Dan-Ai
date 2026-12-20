@@ -824,3 +824,5 @@ footer{display:none}
 .robot-preview-11:before{width:23px;height:25px;border-radius:3px;background:linear-gradient(100deg,#deded5,#85877e)}
 .robot-preview-11:after{width:19px;height:18px;border-radius:4px}
 @media(min-width:900px){.robot-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.cloud-auth-card .cloud-auth-steps li::marker{color:#68cfe5}.cloud-account-card button:hover{border-color:#72d5eb;background:#1b5276}
