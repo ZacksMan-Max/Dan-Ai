@@ -36,7 +36,8 @@ function CharacterBody({variant,speaking,listening,action,onGesture,motionEnable
   if(armL.current)armL.current.rotation.z=THREE.MathUtils.damp(armL.current.rotation.z,demo?-.82:Math.sin(t*.9)*.04,5,dt);
   if(armR.current)armR.current.rotation.z=THREE.MathUtils.damp(armR.current.rotation.z,demo?-.22:Math.sin(t*.9+.8)*.04,5,dt);
   if(ring.current)ring.current.rotation.y+=dt*(speaking?.8:.24);
-  if(screen.current)screen.current.material.emissiveIntensity=speaking?2.1+.8*Math.sin(t*11):.55+.15*Math.sin(t*2);\n  if(mouth.current)mouth.current.scale.x=THREE.MathUtils.damp(mouth.current.scale.x,speaking ? .65+.8*(.5+.5*Math.sin(t*13)) : .72,18,dt);
+  if(screen.current)screen.current.material.emissiveIntensity=speaking?2.1+.8*Math.sin(t*11):.55+.15*Math.sin(t*2);
+  if(mouth.current)mouth.current.scale.x=THREE.MathUtils.damp(mouth.current.scale.x,speaking ? .65+.8*(.5+.5*Math.sin(t*13)) : .72,18,dt);
  });
  const click={onClick:onGesture};
  if(variant===2)return <group ref={root} {...click}>
