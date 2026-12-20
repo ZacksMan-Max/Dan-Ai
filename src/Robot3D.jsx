@@ -1,59 +1,83 @@
-import React,{useRef,useState} from 'react';
+import React,{useRef} from 'react';
 import {Canvas,useFrame} from '@react-three/fiber';
 import {ContactShadows,Environment,Float,PresentationControls} from '@react-three/drei';
 import * as THREE from 'three';
 
-function TeacherModel({speaking,listening,action,skin,onGesture}){
- const root=useRef(),head=useRef(),jaw=useRef(),leftArm=useRef(),rightArm=useRef(),leftLeg=useRef(),rightLeg=useRef(),eyeL=useRef(),eyeR=useRef(),chestLight=useRef();
- const gesture=useRef(0),blink=useRef(0),blinkTimer=useRef(2);
- const palette=[
-  {accent:'#55d9f4',shell:'#dce8f2',secondary:'#c5d5e2',joint:'#91a8ba',face:'#07111e',eye:'#8ef1ff'},
-  {accent:'#3c9bff',shell:'#b8d8f4',secondary:'#91bce4',joint:'#5c8cb8',face:'#081a31',eye:'#a2dcff'},
-  {accent:'#54ddb0',shell:'#c5eddf',secondary:'#96d5be',joint:'#65aa91',face:'#09291f',eye:'#a5ffe2'},
-  {accent:'#b99aff',shell:'#d8c8f6',secondary:'#b6a0e5',joint:'#8670b6',face:'#211632',eye:'#e0cfff'},
-  {accent:'#ff718b',shell:'#f3c5cd',secondary:'#e4a4b1',joint:'#b56c7b',face:'#35121d',eye:'#ffd0d9'},
-  {accent:'#ffc65a',shell:'#f5e3b7',secondary:'#e4c98e',joint:'#b89b5b',face:'#332711',eye:'#ffe8a5'},
-  {accent:'#ff9fc9',shell:'#f3d1e4',secondary:'#e7adc9',joint:'#b57999',face:'#34182a',eye:'#ffd9ec'},
-  {accent:'#aab8c8',shell:'#aab4c0',secondary:'#7f8b9a',joint:'#5d6876',face:'#111820',eye:'#d8e7f5'}
- ][skin%8];
- const accent=palette.accent,shell=palette.shell,dark=palette.face;
- useFrame((state,dt)=>{
-  const t=state.clock.elapsedTime;
-  if(root.current){root.current.position.y=.04+Math.sin(t*1.15)*.045;root.current.rotation.y=THREE.MathUtils.damp(root.current.rotation.y,listening?-.18:Math.sin(t*.45)*.08,3,dt)}
-  if(head.current){head.current.rotation.y=THREE.MathUtils.damp(head.current.rotation.y,listening?.22:Math.sin(t*.7)*.07,3,dt);head.current.rotation.x=THREE.MathUtils.damp(head.current.rotation.x,speaking?-.035:0,3,dt)}
-  blinkTimer.current-=dt;if(blinkTimer.current<=0){blink.current=.16;blinkTimer.current=2.2+Math.random()*3.2}blink.current=Math.max(0,blink.current-dt);
-  const eyeScale=blink.current>0?.12:1;if(eyeL.current)eyeL.current.scale.y=THREE.MathUtils.damp(eyeL.current.scale.y,eyeScale,30,dt);if(eyeR.current)eyeR.current.scale.y=THREE.MathUtils.damp(eyeR.current.scale.y,eyeScale,30,dt);
-  if(jaw.current)jaw.current.scale.y=THREE.MathUtils.damp(jaw.current.scale.y,speaking?.65+.55*(.5+.5*Math.sin(t*13)):1,18,dt);
-  const demo=action==='demo'||gesture.current>0;gesture.current=Math.max(0,gesture.current-dt);
-  if(leftArm.current){leftArm.current.rotation.z=THREE.MathUtils.damp(leftArm.current.rotation.z,demo?-.95:Math.sin(t*.8)*.035,5,dt);leftArm.current.rotation.x=THREE.MathUtils.damp(leftArm.current.rotation.x,demo?-.25:0,5,dt)}
-  if(rightArm.current){rightArm.current.rotation.z=THREE.MathUtils.damp(rightArm.current.rotation.z,demo?-.2:Math.sin(t*.8+.7)*.035,5,dt);rightArm.current.rotation.x=THREE.MathUtils.damp(rightArm.current.rotation.x,demo?-.6:0,5,dt)}
-  if(leftLeg.current)leftLeg.current.rotation.x=THREE.MathUtils.damp(leftLeg.current.rotation.x,Math.sin(t*.9)*.025,4,dt);if(rightLeg.current)rightLeg.current.rotation.x=THREE.MathUtils.damp(rightLeg.current.rotation.x,Math.sin(t*.9+1)*.025,4,dt);
-  if(chestLight.current)chestLight.current.material.emissiveIntensity=1.2+Math.sin(t*3)*.45;
- });
- return <group ref={root} position={[0,-.65,0]} onClick={()=>{gesture.current=2.8;onGesture?.()}} onPointerOver={()=>{document.body.style.cursor='pointer'}} onPointerOut={()=>{document.body.style.cursor='default'}}>
-  <mesh position={[0,.18,0]} castShadow><capsuleGeometry args={[.43,.82,10,28]}/><meshPhysicalMaterial color={shell} metalness={.42} roughness={.2} clearcoat={1}/></mesh>\n  <mesh position={[0,-.34,.39]}><boxGeometry args={[.52,.38,.12]}/><meshPhysicalMaterial color={palette.secondary} metalness={.35} roughness={.25}/></mesh>\n  <mesh position={[0,-.38,.47]}><torusGeometry args={[.13,.018,12,40]}/><meshStandardMaterial color={accent} emissive={accent} emissiveIntensity={.7}/></mesh>
-  <mesh position={[0,.05,.425]}><boxGeometry args={[.42,.42,.035]}/><meshPhysicalMaterial color={palette.joint} metalness={.65} roughness={.28}/></mesh>
-  <mesh position={[0,.05,.45]}><boxGeometry args={[.34,.34,.025]}/><meshStandardMaterial color="#182d40" metalness={.5} roughness={.3}/></mesh>
-  <mesh ref={chestLight} position={[0,-.29,.47]}><capsuleGeometry args={[.035,.18,5,10]}/><meshStandardMaterial color={accent} emissive={accent} emissiveIntensity={1.5}/></mesh>
-  <mesh position={[0,.32,.48]}><torusGeometry args={[.11,.018,10,36]}/><meshStandardMaterial color={accent} metalness={.5} emissive={accent} emissiveIntensity={.25}/></mesh>
-  <group position={[0,.64,0]}><mesh><cylinderGeometry args={[.12,.15,.28,24]}/><meshPhysicalMaterial color={palette.secondary} metalness={.8} roughness={.22}/></mesh></group>
-  <group ref={head} position={[0,1.12,.02]}>
-   <mesh castShadow><sphereGeometry args={[.53,48,32]}/><meshPhysicalMaterial color={shell} metalness={.72} roughness={.2} clearcoat={1}/></mesh>
-   <mesh position={[0,-.015,.42]}><sphereGeometry args={[.405,48,32]}/><meshStandardMaterial color={dark} metalness={.35} roughness={.22}/></mesh>
-   <mesh position={[0,-.015,.445]}><sphereGeometry args={[.365,48,32]}/><meshPhysicalMaterial color={dark} roughness={.14} clearcoat={1}/></mesh>
-   <mesh position={[-.145,.19,.748]} rotation={[0,0,.12]}><capsuleGeometry args={[.018,.09,5,10]}/><meshStandardMaterial color="#9cc5dc" metalness={.2}/></mesh><mesh position={[.145,.19,.748]} rotation={[0,0,-.12]}><capsuleGeometry args={[.018,.09,5,10]}/><meshStandardMaterial color="#9cc5dc" metalness={.2}/></mesh>\n   <mesh ref={eyeL} position={[-.145,.075,.76]}><sphereGeometry args={[.075,24,20]}/><meshStandardMaterial color={palette.eye} emissive="#35d9ff" emissiveIntensity={3.4}/></mesh>
-   <mesh ref={eyeR} position={[.145,.075,.76]}><sphereGeometry args={[.075,24,20]}/><meshStandardMaterial color={palette.eye} emissive={accent} emissiveIntensity={3.4}/></mesh>
-   <group ref={jaw} position={[0,-.17,.755]}><mesh><capsuleGeometry args={[.035,.055,5,12]}/><meshStandardMaterial color={accent} emissive={accent} emissiveIntensity={1.8}/></mesh></group>
-   <mesh position={[-.53,-.02,0]}><capsuleGeometry args={[.09,.19,6,12]}/><meshPhysicalMaterial color={palette.secondary} metalness={.8} roughness={.22}/></mesh>
-   <mesh position={[.53,-.02,0]}><capsuleGeometry args={[.09,.19,6,12]}/><meshPhysicalMaterial color={palette.secondary} metalness={.8} roughness={.22}/></mesh>
-   <mesh position={[0,.52,0]}><sphereGeometry args={[.13,24,16]}/><meshPhysicalMaterial color={palette.secondary} metalness={.8} roughness={.2}/></mesh>
-   <mesh position={[-.18,.34,.38]} rotation={[0,0,-.35]}><capsuleGeometry args={[.025,.19,5,8]}/><meshStandardMaterial color="#fff" transparent opacity={.55}/></mesh>
-  </group>
-  <group position={[-.47,.38,0]}><mesh><sphereGeometry args={[.19,24,20]}/><meshPhysicalMaterial color={shell} metalness={.5} roughness={.22}/></mesh></group>\n  <group position={[.47,.38,0]}><mesh><sphereGeometry args={[.19,24,20]}/><meshPhysicalMaterial color={shell} metalness={.5} roughness={.22}/></mesh></group>\n  <group ref={leftArm} position={[-.52,.35,0]}><mesh position={[-.12,-.22,0]} rotation={[0,0,.25]} castShadow><capsuleGeometry args={[.115,.48,8,20]}/><meshPhysicalMaterial color={palette.secondary} metalness={.75} roughness={.24}/></mesh><mesh position={[-.2,-.48,.02]}><sphereGeometry args={[.12,20,16]}/><meshPhysicalMaterial color={palette.joint} metalness={.8}/></mesh><mesh position={[-.21,-.59,.05]}><capsuleGeometry args={[.09,.15,5,12]}/><meshPhysicalMaterial color={shell} metalness={.65}/></mesh></group>
-  <group ref={rightArm} position={[.52,.35,0]}><mesh position={[.12,-.22,0]} rotation={[0,0,-.25]} castShadow><capsuleGeometry args={[.115,.48,8,20]}/><meshPhysicalMaterial color={palette.secondary} metalness={.75} roughness={.24}/></mesh><mesh position={[.2,-.48,.02]}><sphereGeometry args={[.12,20,16]}/><meshPhysicalMaterial color={palette.joint} metalness={.8}/></mesh><mesh position={[.21,-.59,.05]}><capsuleGeometry args={[.09,.15,5,12]}/><meshPhysicalMaterial color={shell} metalness={.65}/></mesh></group>
-  <group ref={leftLeg} position={[-.22,-.42,0]}><mesh position={[0,-.28,0]} castShadow><capsuleGeometry args={[.105,.42,8,18]}/><meshPhysicalMaterial color={palette.secondary} metalness={.5} roughness={.25}/></mesh><mesh position={[0,-.53,.12]}><capsuleGeometry args={[.12,.2,6,16]}/><meshPhysicalMaterial color="#dce8f2" metalness={.4} roughness={.22}/></mesh></group>\n  <group ref={rightLeg} position={[.22,-.42,0]}><mesh position={[0,-.28,0]} castShadow><capsuleGeometry args={[.105,.42,8,18]}/><meshPhysicalMaterial color="#b9cad8" metalness={.5} roughness={.25}/></mesh><mesh position={[0,-.53,.12]}><capsuleGeometry args={[.12,.2,6,16]}/><meshPhysicalMaterial color="#dce8f2" metalness={.4} roughness={.22}/></mesh></group>\n  <mesh position={[0,-.34,0]}><cylinderGeometry args={[.34,.4,.16,32]}/><meshPhysicalMaterial color="#8298aa" metalness={.8} roughness={.25}/></mesh>
+const designs=[
+ {name:'DAM Classic',accent:'#4fd8f5',shell:'#dce8f2',joint:'#8faabd',face:'#081726',eye:'#9ff3ff'},
+ {name:'DAM Mini',accent:'#ffb86b',shell:'#f3dfc1',joint:'#c59a69',face:'#18202d',eye:'#ffe0a6'},
+ {name:'DAM Holo',accent:'#71e9ff',shell:'#5bd9f4',joint:'#4a9db9',face:'#061b35',eye:'#b5f6ff'},
+ {name:'DAM Professor',accent:'#dfba70',shell:'#d4dbe5',joint:'#6c7789',face:'#111b2c',eye:'#e7d4a3'},
+ {name:'DAM Noor',accent:'#46d5ae',shell:'#ecf3ed',joint:'#a9c4b7',face:'#092b2b',eye:'#a8ffe6'},
+ {name:'DAM Rover',accent:'#ff8d79',shell:'#c6d5e1',joint:'#728ca0',face:'#101f2d',eye:'#ffd1c8'}
+];
+
+function EyePair({color='#9ff3ff',y=0,z=.44,spread=.14,size=.065}){
+ return <group position={[0,y,z]}>
+  <mesh position={[-spread,0,0]}><sphereGeometry args={[size,20,16]}/><meshStandardMaterial color={color} emissive={color} emissiveIntensity={2.4}/></mesh>
+  <mesh position={[spread,0,0]}><sphereGeometry args={[size,20,16]}/><meshStandardMaterial color={color} emissive={color} emissiveIntensity={2.4}/></mesh>
  </group>
 }
-export default function Robot3D({skin=0,speaking=false,listening=false,action='idle',onGesture}){
- return <div className="robot3d-shell"><Canvas shadows dpr={[1,1.8]} camera={{position:[0,.35,7],fov:34}} gl={{alpha:true,antialias:true}}><ambientLight intensity={1.1}/><directionalLight position={[3,5,4]} intensity={3.2} castShadow shadow-mapSize={[1024,1024]}/><pointLight position={[-3,1,2]} color="#6ccfff" intensity={2.2}/><pointLight position={[2,2,-2]} color="#b5a8ff" intensity={1.5}/><Environment preset="city"/><PresentationControls global={false} cursor={false} snap={false} speed={1.3} zoom={1} polar={[-.12,.15]} azimuth={[-.45,.45]}><TeacherModel skin={skin} speaking={speaking} listening={listening} action={action} onGesture={onGesture}/></PresentationControls><ContactShadows position={[0,-1.35,0]} opacity={.35} scale={3.2} blur={2.5} far={2.5}/></Canvas></div>
+function FaceScreen({palette,wide=false}){
+ return <group>
+  <mesh position={[0,0,.43]}><boxGeometry args={[wide?.75:.62,wide?.43:.52,.055]}/><meshPhysicalMaterial color={palette.face} roughness={.13} metalness={.25} clearcoat={1}/></mesh>
+  <EyePair color={palette.eye} y={.045} z={.47} spread={wide?.19:.16} size={.06}/>
+  <mesh position={[0,-.14,.475]}><capsuleGeometry args={[.022,.07,4,10]}/><meshStandardMaterial color={palette.accent} emissive={palette.accent} emissiveIntensity={1.8}/></mesh>
+ </group>
+}
+function CharacterBody({variant,speaking,listening,action,onGesture}){
+ const root=useRef(),head=useRef(),armL=useRef(),armR=useRef(),ring=useRef(),screen=useRef();
+ const p=designs[variant]||designs[0];
+ useFrame((state,dt)=>{
+  const t=state.clock.elapsedTime, demo=action==='demo';
+  if(root.current){root.current.position.y=variant===2?Math.sin(t*1.25)*.11:Math.sin(t*1.5)*.035;root.current.rotation.y=THREE.MathUtils.damp(root.current.rotation.y,listening?.14:Math.sin(t*.45)*.05,3,dt)}
+  if(head.current){head.current.rotation.y=THREE.MathUtils.damp(head.current.rotation.y,listening?.22:Math.sin(t*.8)*.06,4,dt);head.current.rotation.x=THREE.MathUtils.damp(head.current.rotation.x,speaking?-.04:0,4,dt)}
+  if(armL.current)armL.current.rotation.z=THREE.MathUtils.damp(armL.current.rotation.z,demo?-.82:Math.sin(t*.9)*.04,5,dt);
+  if(armR.current)armR.current.rotation.z=THREE.MathUtils.damp(armR.current.rotation.z,demo?-.22:Math.sin(t*.9+.8)*.04,5,dt);
+  if(ring.current)ring.current.rotation.y+=dt*(speaking?.8:.24);
+  if(screen.current)screen.current.material.emissiveIntensity=speaking?2.1+.8*Math.sin(t*11):.55+.15*Math.sin(t*2);
+ });
+ const click={onClick:onGesture};
+ if(variant===2)return <group ref={root} {...click}>
+  <group ref={ring}><mesh rotation={[Math.PI/2,.3,0]}><torusGeometry args={[.92,.035,12,72]}/><meshStandardMaterial color={p.accent} emissive={p.accent} emissiveIntensity={1.2}/></mesh><mesh rotation={[.4,0,.7]}><torusGeometry args={[.72,.02,10,64]}/><meshStandardMaterial color="#b4a6ff" emissive="#7b7cff" emissiveIntensity={1}/></mesh></group>
+  <Float speed={2} rotationIntensity={.12} floatIntensity={.25}><mesh ref={screen}><sphereGeometry args={[.58,40,32]}/><meshPhysicalMaterial color={p.shell} metalness:.25 roughness={.12} transparent opacity={.86} emissive={p.accent} emissiveIntensity={.7}/></mesh>
+   <mesh position={[0,.02,.47]}><sphereGeometry args={[.37,32,24]}/><meshStandardMaterial color={p.face}/></mesh><EyePair color={p.eye} y={.09} z=.83 spread={.14} size={.06}/><mesh position={[0,-.12,.84]}><torusGeometry args={[.06,.012,8,24]}/><meshStandardMaterial color={p.accent} emissive={p.accent}/></mesh>
+  </Float>
+  {[0,1,2,3].map((n)=><mesh key={n} position={[Math.cos(n*Math.PI/2)*1.1,Math.sin(n*Math.PI/2)*.65,0]}><sphereGeometry args={[.09,18,14]}/><meshStandardMaterial color={p.accent} emissive={p.accent} emissiveIntensity={1.4}/></mesh>)}
+ </group>;
+ if(variant===5)return <group ref={root} {...click}>
+  <mesh position={[0,-.2,0]} castShadow><boxGeometry args={[1.3,.42,.85]}/><meshPhysicalMaterial color={p.shell} metalness={.55} roughness={.28}/></mesh>
+  <mesh position={[0,-.02,.13]}><boxGeometry args={[.8,.18,.08]}/><meshStandardMaterial color={p.accent} emissive={p.accent} emissiveIntensity={.6}/></mesh>
+  {[-1,1].map(side=>[-1,1].map(front=><group key={side+'-'+front} position={[side*.52,-.38,front*.3]} rotation={[Math.PI/2,0,0]}><mesh><cylinderGeometry args={[.16,.16,.12,24]}/><meshStandardMaterial color="#263746" metalness:.7/></mesh><mesh position={[0,0,.07]}><torusGeometry args={[.09,.025,8,24]}/><meshStandardMaterial color={p.accent}/></mesh></group>))}
+  <group ref={head} position={[0,.48,.12]}><mesh position={[0,.23,0]}><cylinderGeometry args={[.08,.1,.42,18]}/><meshStandardMaterial color={p.joint} metalness={.65}/></mesh><mesh position={[0,.6,0]}><boxGeometry args={[.85,.58,.28]}/><meshPhysicalMaterial color={p.shell} metalness={.5} roughness={.22}/></mesh><FaceScreen palette={p} wide/><mesh position={[0,.95,0]}><sphereGeometry args={[.09,18,14]}/><meshStandardMaterial color={p.accent} emissive={p.accent}/></mesh></group>
+  <group ref={armL} position={[-.65,.02,0]}><mesh position={[-.15,-.1,0]} rotation={[0,0,.5]}><capsuleGeometry args={[.07,.38,6,12]}/><meshStandardMaterial color={p.joint}/></mesh><mesh position={[-.28,-.27,.04]}><sphereGeometry args={[.09,16,12]}/><meshStandardMaterial color={p.accent}/></mesh></group>
+  <group ref={armR} position={[.65,.02,0]}><mesh position={[.15,-.1,0]} rotation={[0,0,-.5]}><capsuleGeometry args={[.07,.38,6,12]}/><meshStandardMaterial color={p.joint}/></mesh><mesh position={[.28,-.27,.04]}><sphereGeometry args={[.09,16,12]}/><meshStandardMaterial color={p.accent}/></mesh></group>
+ </group>;
+ return <group ref={root} {...click}>
+  {variant===4&&<mesh position={[0,1.12,-.12]}><torusGeometry args={[.62,.045,12,48,Math.PI]}/><meshStandardMaterial color="#c6a65a" metalness={.75} roughness={.2}/></mesh>}
+  {variant===1&&<mesh position={[0,1.08,0]}><sphereGeometry args={[.11,18,14]}/><meshStandardMaterial color={p.accent} emissive={p.accent} emissiveIntensity={1.3}/></mesh>}
+  <group ref={head} position={[0,variant===1?.83:1.06,0]}>
+   {variant===3?<mesh castShadow><boxGeometry args={[.9,.78,.66]}/><meshPhysicalMaterial color={p.shell} metalness={.52} roughness={.22}/></mesh>:<mesh castShadow><sphereGeometry args={[variant===1?.55:.48,40,30]}/><meshPhysicalMaterial color={p.shell} metalness={.42} roughness={.22} clearcoat={1}/></mesh>}
+   {variant===1?<mesh position={[0,-.03,.45]}><sphereGeometry args={[.39,32,24]}/><meshStandardMaterial color={p.face}/></mesh>:<mesh position={[0,-.02,.4]}><boxGeometry args={[variant===3?.76:.72,.52,.06]}/><meshPhysicalMaterial color={p.face} roughness={.14}/></mesh>}
+   <EyePair color={p.eye} y={.03} z={variant===1?.86:.44} spread={variant===1?.16:.17} size={variant===1?.07:.058}/>
+   <mesh position={[0,-.15,variant===1?.86:.455]}><capsuleGeometry args={[.022,.06,4,10]}/><meshStandardMaterial color={p.accent} emissive={p.accent} emissiveIntensity={speaking?2:1}/></mesh>
+   {variant===1&&<><mesh position={[-.55,0,0]}><sphereGeometry args={[.13,18,14]}/><meshStandardMaterial color={p.accent}/></mesh><mesh position={[.55,0,0]}><sphereGeometry args={[.13,18,14]}/><meshStandardMaterial color={p.accent}/></mesh></>}
+  </group>
+  <mesh position={[0,.46,0]}><cylinderGeometry args={[.12,.15,.24,20]}/><meshStandardMaterial color={p.joint} metalness={.7}/></mesh>
+  <mesh position={[0,-.02,0]} castShadow><capsuleGeometry args={[variant===3?.48:.38,variant===4?1.02:.72,8,22]}/><meshPhysicalMaterial color={p.shell} metalness={.42} roughness={.25} clearcoat={.7}/></mesh>
+  {variant===3&&<mesh position={[0,-.12,.39]}><boxGeometry args={[.62,.48,.06]}/><meshPhysicalMaterial color="#243a52" metalness={.4}/></mesh>}
+  {variant===4&&<><mesh position={[0,.02,.39]}><torusGeometry args={[.14,.025,10,32]}/><meshStandardMaterial color="#c6a65a" emissive="#c6a65a" emissiveIntensity={.5}/></mesh><mesh position={[0,-.3,.38]}><boxGeometry args={[.52,.22,.06]}/><meshStandardMaterial color="#16765f" metalness={.4}/></mesh></>}
+  <mesh position={[0,-.23,.39]}><capsuleGeometry args={[.035,.15,5,12]}/><meshStandardMaterial color={p.accent} emissive={p.accent} emissiveIntensity={1.4}/></mesh>
+  <group ref={armL} position={[-.47,.28,0]}><mesh position={[-.12,-.22,0]} rotation={[0,0,.25]}><capsuleGeometry args={[.09,variant===1?.27:.46,7,16]}/><meshPhysicalMaterial color={p.joint} metalness={.55}/></mesh><mesh position={[-.2,-.48,.02]}><sphereGeometry args={[.1,16,12]}/><meshStandardMaterial color={p.accent}/></mesh></group>
+  <group ref={armR} position={[.47,.28,0]}><mesh position={[.12,-.22,0]} rotation={[0,0,-.25]}><capsuleGeometry args={[.09,variant===1?.27:.46,7,16]}/><meshPhysicalMaterial color={p.joint} metalness={.55}/></mesh><mesh position={[.2,-.48,.02]}><sphereGeometry args={[.1,16,12]}/><meshStandardMaterial color={p.accent}/></mesh></group>
+  {variant===1?<><mesh position={[-.2,-.58,.04]}><sphereGeometry args={[.14,18,14]}/><meshStandardMaterial color="#526779"/></mesh><mesh position={[.2,-.58,.04]}><sphereGeometry args={[.14,18,14]}/><meshStandardMaterial color="#526779"/></mesh></>:<><mesh position={[-.2,-.58,0]}><capsuleGeometry args={[.1,.42,6,14]}/><meshPhysicalMaterial color={p.joint}/></mesh><mesh position={[.2,-.58,0]}><capsuleGeometry args={[.1,.42,6,14]}/><meshPhysicalMaterial color={p.joint}/></mesh></>}
+ </group>;
+}
+export default function Robot3D({skin=0,variant=skin,speaking=false,listening=false,action='idle',onGesture}){
+ const safeVariant=Math.max(0,Math.min(5,Number(variant)||0));
+ return <div className="robot3d-shell"><Canvas shadows dpr={[1,1.5]} camera={{position:[0,.2,6.3],fov:37}} gl={{alpha:true,antialias:true}}>
+  <ambientLight intensity={1.25}/><directionalLight position={[3,5,4]} intensity={2.7} castShadow shadow-mapSize={[1024,1024]}/><pointLight position={[-3,1,2]} color="#6ccfff" intensity={1.8}/><Environment preset="city"/>
+  <PresentationControls global={false} cursor={false} snap={false} speed={1.2} zoom={1} polar={[-.12,.15]} azimuth={[-.45,.45]}><CharacterBody variant={safeVariant} speaking={speaking} listening={listening} action={action} onGesture={()=>onGesture?.()}/></PresentationControls>
+  <ContactShadows position={[0,-1.25,0]} opacity={.3} scale={3.4} blur={2.4} far={2.5}/>
+ </Canvas></div>;
 }
