@@ -20,7 +20,8 @@ The SQL creates profile and learner-data tables. Each row is restricted to the a
 2. Enable Email.
 3. For real-world use, configure a trusted SMTP sender in Authentication → SMTP Settings. Supabase's default sender is restricted to project-team email addresses and is not suitable for public student registration.
 4. Keep email confirmation enabled when proper SMTP delivery is configured. For a private initial test only, you may temporarily disable confirmations, then re-enable after SMTP is working.
-5. Configure the site URL and redirect URL to https://dam-ai-classroom.onrender.com.
+5. A no-cost SMTP option to evaluate is Brevo Free: its current plan lists up to 300 email sends per day with no time limit. Brevo requires an authenticated sending domain and a verified sender before SMTP use. In Brevo, create an SMTP key (not an API key), then configure Supabase with host smtp-relay.brevo.com, port 587, the Brevo SMTP login and SMTP key. Store these credentials only in Supabase's SMTP settings.
+6. Configure the site URL and redirect URL to https://dam-ai-classroom.onrender.com.
 
 Password reset and verification emails require working email delivery. Do not promise those flows to students until SMTP has been tested.
 
