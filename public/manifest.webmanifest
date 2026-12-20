@@ -1,0 +1,12 @@
+{
+ "name":"DAM AI Classroom",
+ "short_name":"DAM Classroom",
+ "description":"Learn by talking, watching and doing with your AI teacher.",
+ "start_url":"/",
+ "scope":"/",
+ "display":"standalone",
+ "background_color":"#081426",
+ "theme_color":"#0c1728",
+ "orientation":"any",
+ "icons":[{"src":"/dam-icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
