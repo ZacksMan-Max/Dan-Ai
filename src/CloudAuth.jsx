@@ -53,7 +53,7 @@ function AuthScreen({configured,onLocalMode}){
    <h1>{mode==='signin'?'Welcome back':'Create your learner account'}</h1><p className="cloud-auth-lead">Your classroom, notes and learning progress will be linked to this account.</p>
    <form onSubmit={submit}><label>Email address<input type="email" autoComplete="email" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com"/></label><label>Password<input type="password" autoComplete={mode==='signin'?'current-password':'new-password'} minLength="8" required value={password} onChange={e=>setPassword(e.target.value)} placeholder="At least 8 characters"/></label><button className="cloud-auth-primary" disabled={busy}>{busy?'Please wait…':mode==='signin'?'Sign in to DAM':'Create secure account'}</button></form>
    {mode==='signin'&&<button className="cloud-auth-link" onClick={resetPassword} disabled={busy}>Forgot your password?</button>}
-   {message&&<p className="cloud-auth-message">{message}</p>}{mode==='signup'&&message&&<button className="cloud-auth-link" onClick={resendConfirmation} disabled={busy}>{busy?'Sending…':'Resend confirmation email'}</button>}{error&&<p className="cloud-auth-error">{error}</p>}
+   {message&&<p className="cloud-auth-message">{message}</p>}{mode==='signup'&&<button className="cloud-auth-link" onClick={resendConfirmation} disabled={busy}>{busy?'Sending…':'Resend confirmation email'}</button>}{error&&<p className="cloud-auth-error">{error}</p>}
    <p className="cloud-auth-safety">Your password is managed by Supabase Authentication. DAM does not store or log your password.</p>
    <button className="cloud-auth-guest" onClick={onLocalMode}>Use this device without cloud sync</button>
   </>}
