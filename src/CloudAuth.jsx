@@ -15,15 +15,25 @@ function AuthScreen({configured,onLocalMode}){
   try{
    if(mode==='signup'){
     if(password.length<8)throw new Error('Use a password with at least 8 characters.');
-    const {data,error}=await supabase.auth.signUp({email:email.trim().toLowerCase(),password});
+    const {data,error}=await supabase.auth.signUp({email:email.trim().toLowerCase(),password,options:{emailRedirectTo:window.location.origin}});
     if(error)throw error;
     if(data.session)setMessage('Your account is ready. Opening your classroom…');
-    else setMessage('Account created. Check your email for the confirmation link, then return here to sign in.');
+    else setMessage('Supabase accepted the signup, but this does not confirm that an email was delivered. Check your spam folder. If no message arrives, configure custom SMTP in Supabase, then use Resend confirmation email.');
    }else{
     const {error}=await supabase.auth.signInWithPassword({email:email.trim().toLowerCase(),password});
     if(error)throw error;
    }
   }catch(e){setError(e.message||'Authentication failed. Please try again.')}
+  finally{setBusy(false)}
+ }
+ async function resendConfirmation(){
+  setBusy(true);setMessage('');setError('');
+  try{
+   if(!email.trim())throw new Error('Enter the email address used to create the account.');
+   const {error}=await supabase.auth.resend({type:'signup',email:email.trim().toLowerCase(),options:{emailRedirectTo:window.location.origin}});
+   if(error)throw error;
+   setMessage('Supabase accepted the confirmation resend request. Check your inbox and spam folder. If it still does not arrive, check that custom SMTP is configured and the sender domain is verified.');
+  }catch(e){setError(e.message||'Could not resend the confirmation email.')}
   finally{setBusy(false)}
  }
  async function resetPassword(){
@@ -43,7 +53,7 @@ function AuthScreen({configured,onLocalMode}){
    <h1>{mode==='signin'?'Welcome back':'Create your learner account'}</h1><p className="cloud-auth-lead">Your classroom, notes and learning progress will be linked to this account.</p>
    <form onSubmit={submit}><label>Email address<input type="email" autoComplete="email" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com"/></label><label>Password<input type="password" autoComplete={mode==='signin'?'current-password':'new-password'} minLength="8" required value={password} onChange={e=>setPassword(e.target.value)} placeholder="At least 8 characters"/></label><button className="cloud-auth-primary" disabled={busy}>{busy?'Please wait…':mode==='signin'?'Sign in to DAM':'Create secure account'}</button></form>
    {mode==='signin'&&<button className="cloud-auth-link" onClick={resetPassword} disabled={busy}>Forgot your password?</button>}
-   {message&&<p className="cloud-auth-message">{message}</p>}{error&&<p className="cloud-auth-error">{error}</p>}
+   {message&&<p className="cloud-auth-message">{message}</p>}{mode==='signup'&&message&&<button className="cloud-auth-link" onClick={resendConfirmation} disabled={busy}>{busy?'Sending…':'Resend confirmation email'}</button>}{error&&<p className="cloud-auth-error">{error}</p>}
    <p className="cloud-auth-safety">Your password is managed by Supabase Authentication. DAM does not store or log your password.</p>
    <button className="cloud-auth-guest" onClick={onLocalMode}>Use this device without cloud sync</button>
   </>}
