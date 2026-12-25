@@ -57,3 +57,16 @@ The initial sync stores a versioned learner-state document per user. This is del
 
 ## Free-plan constraints to understand
 Supabase currently lists 500 MB database, 1 GB file storage, 5 GB egress and 50,000 monthly active users on its Free plan. Free projects can pause after a week of low activity. The built-in email sender is restricted to authorised addresses; configure custom SMTP for public students. Check the provider's current limits before launch.
+
+## DAM guest testing mode and administrator robot image
+
+Student access is currently in guest testing mode. Learners do not need to sign in, create an email/password account, or confirm an email address. Their learner profile and classroom progress are saved in the current browser only; they are not backed up or synced to other devices.
+
+The Admin Portal is separate from learner access. The configured administrator email is `mareefatullah@gmail.com`. The frontend uses the Render variable `VITE_ADMIN_EMAIL`; the same address is added to the administrator allow-list by the SQL below.
+
+1. In Supabase, open **SQL Editor** and run `supabase/admin_assets_setup.sql` from this repository. This creates the private admin allow-list, a public-read `dam-assets` image bucket, and upload/replace/delete policies restricted to the listed administrator.
+2. In Supabase **Authentication → Users**, create the administrator user with the exact email `mareefatullah@gmail.com`. Set a strong password and mark the email as confirmed when creating the user in the dashboard. Do not enable public student sign-up for this testing phase.
+3. Open the DAM website, choose **Menu → Admin Portal**, and sign in with that administrator email and password.
+4. Upload a transparent-background PNG of the robot. The image is stored as `dam-assets/dam-robot.png` and replaces the built-in 3D robot in the registration screen and classroom.
+
+Only a transparent PNG preserves the background-free appearance. JPEG files do not support transparency. The avatar upload is shared for all visitors, but changing the admin email requires updating both `VITE_ADMIN_EMAIL` in Render and the administrator entry in the SQL allow-list.
