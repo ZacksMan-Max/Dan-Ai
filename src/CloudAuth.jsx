@@ -61,7 +61,7 @@ function AuthScreen({configured,onLocalMode}){
 }
 
 export function CloudAuthProvider({children}){
- const [session,setSession]=useState(null),[authLoading,setAuthLoading]=useState(true),[localMode,setLocalMode]=useState(false);
+ const [session,setSession]=useState(null),[authLoading,setAuthLoading]=useState(true),[localMode,setLocalMode]=useState(true);
  const [cloudReady,setCloudReady]=useState(false),[cloudProfile,setCloudProfile]=useState(null),[cloudData,setCloudData]=useState(null),[cloudError,setCloudError]=useState('');
  useEffect(()=>{
   if(!supabase){setAuthLoading(false);return}
@@ -98,12 +98,11 @@ export function CloudAuthProvider({children}){
   if(error)setCloudError(error.message);else{setCloudData(row);setCloudError('')}
   return {data:row,error};
  },[session?.user?.id]);
- const signOut=useCallback(async()=>{if(supabase)await supabase.auth.signOut();setLocalMode(false)},[]);
- const exitLocalMode=useCallback(()=>setLocalMode(false),[]);
+ const signOut=useCallback(async()=>{if(supabase)await supabase.auth.signOut();setLocalMode(true)},[]);
+ const exitLocalMode=useCallback(()=>setLocalMode(true),[]);
  const value=useMemo(()=>({session,authLoading,localMode,cloudConfigured,cloudReady,cloudProfile,cloudData,cloudError,saveProfile,saveLearnerData,signOut,exitLocalMode}),[session,authLoading,localMode,cloudReady,cloudProfile,cloudData,cloudError,saveProfile,saveLearnerData,signOut,exitLocalMode]);
  if(authLoading)return <main className="cloud-auth-screen"><div className="cloud-auth-loading">Preparing your secure classroom…</div></main>;
  if(!session&&!localMode)return <AuthScreen configured={cloudConfigured} onLocalMode={()=>setLocalMode(true)}/>;
- if(session&&!cloudReady)return <main className="cloud-auth-screen"><div className="cloud-auth-loading">Loading your saved classroom…</div></main>;
  return <CloudContext.Provider value={value}>{children}</CloudContext.Provider>;
 }
 export function useCloudAuth(){const value=useContext(CloudContext);if(!value)throw new Error('useCloudAuth must be used inside CloudAuthProvider');return value;}
