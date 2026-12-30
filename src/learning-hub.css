@@ -24,3 +24,13 @@
 .hub-order-actions{display:flex;gap:8px;align-items:center}
 .hub-order-actions .hub-check-answer{margin-top:0}
 @media(max-width:760px){.hub-practice{padding:12px}.hub-fill-code{font-size:13px}.hub-practice-title h3{font-size:13px}}
+
+.hub-full-practice{margin:22px 0;padding:18px;border:1px solid #4a91b955;border-radius:13px;background:#0b2236}
+.hub-practice-switch{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.hub-practice-switch button{padding:10px 13px;border:1px solid #426b88;border-radius:8px;background:#102d45;color:#c4d9e9;font-size:10px;font-weight:700;cursor:pointer}
+.hub-practice-switch button.active{background:#145579;border-color:#67c7ef;color:#fff}
+.hub-question-count{margin:16px 0 8px;color:#77d8fa;font:10px 'DM Mono',monospace;letter-spacing:.1em}
+.hub-question{margin:0 0 14px;color:#f0f7ff;font-size:15px;line-height:1.6}
+.hub-quiz-options button{min-width:100px;flex:1 1 40%;font-size:12px}
+.hub-order-actions>button:not(.hub-check-answer){display:flex;align-items:center;gap:5px;padding:9px 12px;border:1px solid #52748e;border-radius:8px;background:#15364e;color:#e6f5ff;font-size:10px;cursor:pointer}
+@media(max-width:760px){.hub-full-practice{padding:13px}.hub-question{font-size:13px}.hub-practice-switch button{flex:1 1 100%}}
