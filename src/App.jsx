@@ -111,7 +111,7 @@ function ClassroomApp(){
 const cloud=useCloudAuth();
 const [cloudHydrated,setCloudHydrated]=useState(false),[registrationError,setRegistrationError]=useState('');
 const [subjectId,setSubjectId]=useState(()=>readStore('dam-learner-profile',{})?.course||'software'),subject=subjects.find(s=>s.id===subjectId)||subjects[0];
-const [registered,setRegistered]=useState(()=>{const p=readStore('dam-learner-profile',null);return Boolean((p?.firstName&&p?.lastName)||p?.name)}),[learner,setLearner]=useState(()=>readStore('dam-learner-profile',{}));
+const [registered,setRegistered]=useState(true),[learner,setLearner]=useState(()=>{const p=readStore('dam-learner-profile',{});return {...p,firstName:p.firstName||'Guest',lastName:p.lastName||'Learner',name:p.name||'Guest Learner',course:p.course||'software',language:p.language||'en',level:p.level||'Beginner'};});
 const [registrationStep,setRegistrationStep]=useState(0),[registration,setRegistration]=useState(()=>{const p=readStore('dam-learner-profile',{});const parts=String(p.name||'').split(' ');return {firstName:p.firstName||parts[0]||'',lastName:p.lastName||parts.slice(1).join(' ')||'',email:p.email||'',age:p.age||'',phone:p.phone||'',country:p.country||'Nigeria',state:p.state||'',city:p.city||'',address:p.address||''}});
 const [countryOptions,setCountryOptions]=useState(['Nigeria','Ghana','Kenya','South Africa','United Kingdom','United States','Canada','India']),[stateOptions,setStateOptions]=useState([]),[cityOptions,setCityOptions]=useState([]),[locationBusy,setLocationBusy]=useState(false),[locationError,setLocationError]=useState('');
 const [languageCode,setLanguageCode]=useState(()=>readStore('dam-learner-profile',{})?.language||'en'),[courseLevel,setCourseLevel]=useState(()=>readStore('dam-learner-profile',{})?.level||'Beginner'),[quranSurah,setQuranSurah]=useState('1'),[quranRange,setQuranRange]=useState('1-5'),[quranTextHidden,setQuranTextHidden]=useState(false);
@@ -152,7 +152,7 @@ useEffect(()=>{
   cloud.saveProfile(localProfile);
  }else{
   const blank={firstName:'',lastName:'',email:cloud.session.user.email||'',age:'',phone:'',country:'Nigeria',state:'',city:'',address:''};
-  setLearner({});setRegistration(blank);setRegistered(false);localStorage.removeItem('dam-learner-profile');
+  const guest={firstName:'Guest',lastName:'Learner',name:'Guest Learner',course:subjectId,language:languageCode,level:courseLevel,email:''};setLearner(guest);setRegistration(blank);setRegistered(true);localStorage.setItem('dam-learner-profile',JSON.stringify(guest));
  }
  const saved=cloud.cloudData?.data;
  if(saved&&typeof saved==='object'){
