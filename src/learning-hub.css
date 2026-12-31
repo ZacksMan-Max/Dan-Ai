@@ -34,3 +34,20 @@
 .hub-quiz-options button{min-width:100px;flex:1 1 40%;font-size:12px}
 .hub-order-actions>button:not(.hub-check-answer){display:flex;align-items:center;gap:5px;padding:9px 12px;border:1px solid #52748e;border-radius:8px;background:#15364e;color:#e6f5ff;font-size:10px;cursor:pointer}
 @media(max-width:760px){.hub-full-practice{padding:13px}.hub-question{font-size:13px}.hub-practice-switch button{flex:1 1 100%}}
+
+.hub-feature-label{display:block;margin:16px 0 6px;color:#9fc7df;font-size:11px;font-weight:700}
+.hub-feature-select{width:100%;padding:12px;border:1px solid #426b88;border-radius:8px;background:#071b2b;color:#e9f6ff;font-size:12px}
+.hub-feature-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:9px 0 16px;color:#a9c4d9;font-size:10px}
+.hub-feature-nav button,.hub-next-question{padding:8px 11px;border:1px solid #426b88;border-radius:7px;background:#15364e;color:#e9f6ff;font-size:10px;cursor:pointer}
+.hub-feature-nav button:disabled{opacity:.35}
+.hub-mode-tabs{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}
+.hub-mode-tabs button{padding:9px 11px;border:1px solid #426b88;border-radius:8px;background:#102d45;color:#bfd8e8;font-size:10px;cursor:pointer}
+.hub-mode-tabs button.active{background:#145579;border-color:#67c7ef;color:#fff}
+.hub-feature-card{padding:15px;border:1px solid #315b77;border-radius:10px;background:#071a2a;color:#c8ddeb;font-size:12px;line-height:1.7}
+.hub-feature-card h4{margin:0 0 10px;color:#f0f8ff;font-size:17px}
+.hub-feature-card p{margin:9px 0}
+.hub-code-example{overflow:auto;padding:13px;border:1px solid #294a61;border-radius:8px;background:#03111d;color:#cceaff;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.7 'DM Mono',monospace}
+.hub-feature-input{display:block;width:100%;box-sizing:border-box;margin:12px 0;padding:11px;border:1px solid #4d7894;border-radius:8px;background:#061522;color:#fff;font-size:13px}
+.hub-feature-input:focus,.hub-feature-select:focus{outline:2px solid #4bbce9;outline-offset:2px}
+.hub-next-question{margin:10px}
+@media(max-width:760px){.hub-mode-tabs button{flex:1 1 42%}.hub-feature-card{padding:12px;font-size:11px}.hub-feature-card h4{font-size:15px}}
