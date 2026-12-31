@@ -1,4 +1,5 @@
-import React,{useMemo,useState} from 'react';
+import React,{useEffect,useMemo,useState} from 'react';
+import {useCloudAuth} from './CloudAuth.jsx';
 import {BookOpen,ChevronLeft,ChevronRight,Code2,ShieldCheck,Cloud,Terminal,CheckCircle2,Play,RotateCcw,X} from 'lucide-react';
 import './learning-hub.css';
 
@@ -43,6 +44,8 @@ const tracks=[
  {id:'medical',name:'Health & Medical Learning',tag:'Evidence-aware health education',desc:'Educational study of anatomy, physiology, health literacy and medical science. This path will not qualify learners to diagnose or treat patients.',icon:ShieldCheck,lessons:[],status:'Curriculum being prepared',topics:'Anatomy · Physiology · Health science · Safety'}
 ];
 export default function LearningHub({open,onClose}){
+ const cloud=useCloudAuth();
+ const [cloudLoaded,setCloudLoaded]=useState(false);
  const [trackId,setTrackId]=useState('web'),[lessonIndex,setLessonIndex]=useState(0),[code,setCode]=useState(htmlLessons[0].starter),[completed,setCompleted]=useState(()=>{try{return JSON.parse(localStorage.getItem('dam-hub-completed')||'{}')}catch{return {}}}),[answer,setAnswer]=useState(''),[practiceFeedback,setPracticeFeedback]=useState(''),[sequence,setSequence]=useState([]),[practiceKind,setPracticeKind]=useState('HTML'),[practiceIndex,setPracticeIndex]=useState(0),[practiceChoice,setPracticeChoice]=useState(''),[practiceResult,setPracticeResult]=useState(''),[workshopMode,setWorkshopMode]=useState('Learn'),[featureIndex,setFeatureIndex]=useState(0),[featureAnswer,setFeatureAnswer]=useState(''),[featureFeedback,setFeatureFeedback]=useState('');const [showCertificate,setShowCertificate]=useState(false),[practiceStats,setPracticeStats]=useState(()=>{try{return JSON.parse(localStorage.getItem('dam-learning-stats')||'{}')}catch{return {}}}),[examOpen,setExamOpen]=useState(false),[examAnswers,setExamAnswers]=useState({}),[examSubmitted,setExamSubmitted]=useState(false);
  const track=tracks.find(t=>t.id===trackId)||tracks[0],lesson=track.lessons[lessonIndex]||track.lessons[0];
  const key=trackId+':'+lessonIndex,done=!!completed[key];
@@ -53,6 +56,25 @@ export default function LearningHub({open,onClose}){
  const examScore=examBank.reduce((n,q,i)=>n+(examAnswers[i]===q.answer?1:0),0);
  function recordCorrect(){const next={...practiceStats,[trackId]:{...stats,attempts:stats.attempts+1,correct:stats.correct+1}};setPracticeStats(next);localStorage.setItem('dam-learning-stats',JSON.stringify(next))}
  function submitMilestone(){const passed=examScore>=7;const next={...practiceStats,[trackId]:{...stats,passed:stats.passed||passed,lastExamScore:examScore*10}};setPracticeStats(next);localStorage.setItem('dam-learning-stats',JSON.stringify(next));setExamSubmitted(true)}
+ useEffect(()=>{
+  if(!cloud.session||!cloud.cloudReady){setCloudLoaded(false);return}
+  const saved=cloud.cloudData?.data?.learningHub;
+  if(saved&&typeof saved==='object'){
+   if(saved.completed&&typeof saved.completed==='object'){setCompleted(saved.completed);localStorage.setItem('dam-hub-completed',JSON.stringify(saved.completed))}
+   if(saved.practiceStats&&typeof saved.practiceStats==='object'){setPracticeStats(saved.practiceStats);localStorage.setItem('dam-learning-stats',JSON.stringify(saved.practiceStats))}
+  }else{
+   const current={...(cloud.cloudData?.data||{}),learningHub:{completed,practiceStats}};
+   cloud.saveLearnerData(current);
+  }
+  setCloudLoaded(true);
+ },[cloud.session?.user?.id,cloud.cloudReady]);
+ useEffect(()=>{
+  if(!cloud.session||!cloud.cloudReady||!cloudLoaded)return;
+  localStorage.setItem('dam-hub-completed',JSON.stringify(completed));
+  localStorage.setItem('dam-learning-stats',JSON.stringify(practiceStats));
+  const timer=setTimeout(()=>cloud.saveLearnerData({...((cloud.cloudData?.data)||{}),learningHub:{completed,practiceStats}}),700);
+  return()=>clearTimeout(timer);
+ },[cloud.session?.user?.id,cloud.cloudReady,cloudLoaded,completed,practiceStats]);
  const preview=useMemo(()=>code,[code]);
  if(!open)return null;
  function chooseTrack(id){setTrackId(id);setLessonIndex(0);const first=tracks.find(t=>t.id===id)?.lessons?.[0];if(first)setCode(first.starter)}
