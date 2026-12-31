@@ -179,7 +179,7 @@ useEffect(()=>{
 },[cloud.session?.user?.id,cloud.cloudReady,cloud.cloudProfile,cloud.cloudData,cloudHydrated]);
 useEffect(()=>{
  if(!cloud.session||!cloud.cloudReady||!cloudHydrated||!isOnline)return;
- const timer=setTimeout(()=>{cloud.saveLearnerData({version:1,notes,progressData,moduleProgressData,assignmentAnswers,assignmentFeedback,dailyGoal:goal,dailySeconds:seconds,noteFont,codeValue,robot,theme,languageCode,courseLevel})},900);
+ const timer=setTimeout(()=>{cloud.saveLearnerData({...((cloud.cloudData?.data)||{}),version:1,notes,progressData,moduleProgressData,assignmentAnswers,assignmentFeedback,dailyGoal:goal,dailySeconds:seconds,noteFont,codeValue,robot,theme,languageCode,courseLevel})},900);
  return()=>clearTimeout(timer);
 },[cloud.session?.user?.id,cloud.cloudReady,cloudHydrated,notes,progressData,moduleProgressData,assignmentAnswers,assignmentFeedback,goal,seconds,noteFont,codeValue,robot,theme,languageCode,courseLevel,isOnline,cloud.saveLearnerData]);
 
